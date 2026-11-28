@@ -1,0 +1,214 @@
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { ArrowRightIcon } from '@heroicons/react/24/outline';
+import Badge from '../components/ui/Badge';
+import Button from '../components/ui/Button';
+import PageHero from '../components/ui/PageHero';
+import TiltCard from '../components/ui/TiltCard';
+import CtaBanner from '../components/ui/CtaBanner';
+import { portfolioProjects, industries, serviceTypes } from '../data/portfolio';
+
+export default function Portfolio() {
+  const [selectedIndustry, setSelectedIndustry] = useState('All');
+  const [selectedService, setSelectedService] = useState('All');
+
+  const filteredProjects = portfolioProjects.filter((project) => {
+    const industryMatch = selectedIndustry === 'All' || project.industry === selectedIndustry;
+    const serviceMatch = selectedService === 'All' || project.service === selectedService;
+    return industryMatch && serviceMatch;
+  });
+
+  return (
+    <div className="bg-white dark:bg-[#090D1A] transition-colors">
+      <PageHero
+        badge="Portfolio Showcase"
+        title="Our"
+        highlight="Client Portfolio"
+        description="Discover how we've helped businesses across industries achieve their digital goals and drive measurable results."
+        stats={[
+          { value: `${portfolioProjects.length}+`, label: 'Case Studies' },
+          { value: `${industries.length - 1}+`, label: 'Industries' },
+          { value: 'ROI-First', label: 'Verified Outcomes' }
+        ]}
+      />
+
+      {/* Filters */}
+      <section className="py-8 bg-white dark:bg-[#0B1020] border-b border-gray-200/70 dark:border-slate-800/80">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row gap-6">
+            <div>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-2">
+                Industry
+              </label>
+              <div className="flex flex-wrap gap-2">
+                {industries.map((industry) => (
+                  <button
+                    key={industry}
+                    onClick={() => setSelectedIndustry(industry)}
+                    className={`px-3.5 py-1.5 text-xs font-bold rounded-full transition-all cursor-pointer ${
+                      selectedIndustry === industry
+                        ? 'bg-gradient-to-r from-indigo-600 to-teal-500 text-white shadow-sm'
+                        : 'glass-card text-gray-700 dark:text-gray-300 hover:border-indigo-400/50'
+                    }`}
+                  >
+                    {industry}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-2">
+                Service
+              </label>
+              <div className="flex flex-wrap gap-2">
+                {serviceTypes.map((service) => (
+                  <button
+                    key={service}
+                    onClick={() => setSelectedService(service)}
+                    className={`px-3.5 py-1.5 text-xs font-bold rounded-full transition-all cursor-pointer ${
+                      selectedService === service
+                        ? 'bg-gradient-to-r from-indigo-600 to-teal-500 text-white shadow-sm'
+                        : 'glass-card text-gray-700 dark:text-gray-300 hover:border-indigo-400/50'
+                    }`}
+                  >
+                    {service}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Projects Grid */}
+      <section className="py-16 bg-slate-50/70 dark:bg-[#090D1A]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.4 }}
+            className="text-center mb-8"
+          >
+            <p className="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+              Showing {filteredProjects.length} of {portfolioProjects.length} projects
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-8">
+            {filteredProjects.map((project, index) => (
+              <motion.div
+                key={project.id}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: index * 0.08 }}
+                className="h-full"
+              >
+                <TiltCard intensity={6} className="h-full rounded-3xl">
+                  <div className="glass-card rounded-3xl h-full overflow-hidden flex flex-col justify-between group hover:border-indigo-400/60">
+                    <div>
+                      <div className="relative h-48 overflow-hidden">
+                        <img
+                          src={project.image}
+                          alt={project.title}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent" />
+                        <div className="absolute top-3 left-3 flex gap-2">
+                          <Badge variant="default">{project.industry}</Badge>
+                          <Badge variant="info">{project.service}</Badge>
+                        </div>
+                      </div>
+                      <div className="p-6">
+                        <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2 group-hover:text-indigo-600 dark:group-hover:text-teal-400 transition-colors">
+                          {project.title}
+                        </h3>
+                        <p className="text-gray-600 dark:text-gray-300 mb-4 text-sm leading-relaxed">
+                          {project.description}
+                        </p>
+
+                        <div className="grid grid-cols-2 gap-3 mb-4">
+                          {project.results.slice(0, 2).map((result, idx) => (
+                            <div
+                              key={idx}
+                              className="text-center p-2.5 rounded-2xl bg-indigo-50/70 dark:bg-slate-800/70 border border-indigo-100/80 dark:border-white/5"
+                            >
+                              <div className="text-lg font-extrabold bg-gradient-to-r from-indigo-600 to-teal-500 bg-clip-text text-transparent">
+                                {result.value}
+                              </div>
+                              <div className="text-xs text-gray-500 dark:text-gray-400">
+                                {result.metric}
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+
+                        <div className="flex flex-wrap gap-1.5">
+                          {project.technologies.slice(0, 3).map((tech, idx) => (
+                            <span
+                              key={idx}
+                              className="px-2.5 py-1 bg-slate-100 dark:bg-slate-800 text-gray-700 dark:text-gray-300 rounded-md text-xs font-medium"
+                            >
+                              {tech}
+                            </span>
+                          ))}
+                          {project.technologies.length > 3 && (
+                            <span className="px-2 py-1 text-gray-500 dark:text-gray-400 text-xs">
+                              +{project.technologies.length - 3}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="px-6 pb-6 pt-3 border-t border-gray-200/60 dark:border-white/10">
+                      <Link
+                        to={`/case-study/${project.slug}`}
+                        className="btn-sheen relative overflow-hidden w-full py-2.5 px-4 rounded-full bg-gradient-to-r from-indigo-600 to-teal-500 text-white font-bold text-xs inline-flex items-center justify-center gap-1.5 hover:scale-[1.02] transition-all"
+                      >
+                        <span>View Case Study</span>
+                        <ArrowRightIcon className="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" />
+                      </Link>
+                    </div>
+                  </div>
+                </TiltCard>
+              </motion.div>
+            ))}
+          </div>
+
+          {filteredProjects.length === 0 && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              className="text-center py-12 glass-card rounded-3xl"
+            >
+              <p className="text-gray-500 dark:text-gray-400 text-lg">
+                No projects match your current filters.
+              </p>
+              <Button
+                variant="secondary"
+                onClick={() => {
+                  setSelectedIndustry('All');
+                  setSelectedService('All');
+                }}
+                className="mt-4"
+              >
+                Clear Filters
+              </Button>
+            </motion.div>
+          )}
+        </div>
+      </section>
+
+      <CtaBanner
+        title="Ready to Create Your Success Story?"
+        description="Let's discuss how we can help your business achieve measurable digital growth."
+        primaryLabel="Start Your Project"
+        primaryTo="/contact"
+        secondaryLabel="Explore 16 Services"
+        secondaryTo="/services"
+      />
+    </div>
+  );
+}
