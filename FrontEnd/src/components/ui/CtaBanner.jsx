@@ -12,7 +12,7 @@ export default function CtaBanner({
   secondaryTo = '/services'
 }) {
   return (
-    <section className="relative overflow-hidden py-16 sm:py-24 bg-gradient-to-r from-indigo-600 via-blue-600 to-teal-500 animate-gradient-x">
+    <section className="relative overflow-hidden py-10 sm:py-16 bg-gradient-to-r from-indigo-600 via-blue-600 to-teal-500 animate-gradient-x">
       <div
         className="absolute inset-0 opacity-20 pointer-events-none"
         style={{
@@ -31,16 +31,16 @@ export default function CtaBanner({
           transition={{ duration: 0.65 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white mb-4 tracking-tight">
+          <h2 className="text-2xl sm:text-4xl md:text-5xl font-extrabold text-white mb-2.5 sm:mb-4 tracking-tight">
             {title}
           </h2>
-          <p className="text-base sm:text-xl text-indigo-100 mb-8 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-sm sm:text-xl text-indigo-100 mb-6 sm:mb-8 max-w-2xl mx-auto leading-relaxed">
             {description}
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
             <Link
               to={primaryTo}
-              className="btn-sheen relative overflow-hidden px-8 py-3.5 rounded-full bg-white text-indigo-700 font-extrabold text-sm sm:text-base shadow-[0_12px_30px_rgba(15,23,42,0.25)] hover:scale-105 active:scale-95 transition-all inline-flex items-center justify-center gap-2"
+              className="btn-sheen relative overflow-hidden px-6 py-2.5 sm:px-8 sm:py-3.5 rounded-full bg-white text-indigo-700 font-extrabold text-xs sm:text-base shadow-[0_12px_30px_rgba(15,23,42,0.25)] hover:scale-105 active:scale-95 transition-all inline-flex items-center justify-center gap-2"
             >
               <span>{primaryLabel}</span>
               <ArrowRightIcon className="w-4 h-4" />
@@ -48,7 +48,7 @@ export default function CtaBanner({
             {secondaryLabel && secondaryTo && (
               <Link
                 to={secondaryTo}
-                className="px-8 py-3.5 rounded-full border border-white/60 bg-white/10 backdrop-blur-md text-white font-bold text-sm sm:text-base hover:bg-white hover:text-indigo-700 hover:scale-105 active:scale-95 transition-all inline-flex items-center justify-center"
+                className="px-6 py-2.5 sm:px-8 sm:py-3.5 rounded-full border border-white/60 bg-white/10 backdrop-blur-md text-white font-bold text-xs sm:text-base hover:bg-white hover:text-indigo-700 hover:scale-105 active:scale-95 transition-all inline-flex items-center justify-center"
               >
                 {secondaryLabel}
               </Link>

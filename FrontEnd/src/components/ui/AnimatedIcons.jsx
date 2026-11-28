@@ -261,3 +261,60 @@ export function AnimatedMegaphoneIcon({ className = 'w-6 h-6' }) {
     </svg>
   );
 }
+
+export function AnimatedHomeIcon({ className = 'w-6 h-6' }) {
+  return (
+    <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} aria-hidden="true">
+      <g className="animate-truck-bounce">
+        <path
+          d="M4.5 13L14 4.5L23.5 13"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="animate-layer-top"
+        />
+        <path
+          d="M7 11.5V22.5C7 23.1 7.4 23.5 8 23.5H20C20.6 23.5 21 23.1 21 22.5V11.5"
+          fill="currentColor"
+          fillOpacity="0.16"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinejoin="round"
+        />
+        <rect
+          x="11.5"
+          y="16"
+          width="5"
+          height="7.5"
+          rx="1.2"
+          fill="currentColor"
+          fillOpacity="0.32"
+          stroke="currentColor"
+          strokeWidth="1.4"
+          className="animate-pulse"
+        />
+      </g>
+      <circle cx="22.5" cy="6.5" r="1.4" fill="currentColor" className="animate-twinkle-1" />
+    </svg>
+  );
+}
+
+export function AnimatedPhoneIcon({ className = 'w-6 h-6' }) {
+  return (
+    <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} aria-hidden="true">
+      <g className="animate-truck-bounce">
+        <path
+          d="M6.8 5.5H10.5L12.2 10L9.8 11.7C11 14.3 13.7 17 16.3 18.2L18 15.8L22.5 17.5V21.2C22.5 22.2 21.7 23 20.7 23C12.1 22.5 5.5 15.9 5 7.3C5 6.3 5.8 5.5 6.8 5.5Z"
+          fill="currentColor"
+          fillOpacity="0.16"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinejoin="round"
+        />
+      </g>
+      <path d="M16.5 6.5C19 7 21 9 21.5 11.5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" className="animate-wave-1" />
+      <path d="M17.5 3.8C21.2 4.6 23.4 6.8 24.2 10.5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" className="animate-wave-2" />
+    </svg>
+  );
+}

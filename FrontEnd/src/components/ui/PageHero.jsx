@@ -10,7 +10,7 @@ export default function PageHero({
   children
 }) {
   return (
-    <section className="relative overflow-hidden py-16 sm:py-24 bg-gradient-to-b from-slate-50/80 via-white to-white dark:from-[#090D1A] dark:via-[#0B1124] dark:to-[#090D1A] border-b border-gray-200/70 dark:border-slate-800/80 transition-colors">
+    <section className="relative overflow-hidden py-10 sm:py-16 bg-gradient-to-b from-slate-50/80 via-white to-white dark:from-[#090D1A] dark:via-[#0B1124] dark:to-[#090D1A] border-b border-gray-200/70 dark:border-slate-800/80 transition-colors">
       {/* Masked 80x80 Architectural Grid */}
       <div
         className="absolute inset-0 opacity-65 dark:opacity-20 pointer-events-none"
@@ -36,7 +36,7 @@ export default function PageHero({
           transition={{ duration: 0.65 }}
         >
           {badge && (
-            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full glass-card border border-indigo-200/80 dark:border-indigo-500/30 text-indigo-700 dark:text-indigo-300 text-[11px] font-extrabold uppercase tracking-[0.14em] shadow-sm mb-6">
+            <div className="inline-flex items-center gap-2 px-3 py-1 sm:px-4 sm:py-1.5 rounded-full glass-card border border-indigo-200/80 dark:border-indigo-500/30 text-indigo-700 dark:text-indigo-300 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.14em] shadow-sm mb-3.5 sm:mb-5">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-teal-500" />
@@ -45,7 +45,7 @@ export default function PageHero({
             </div>
           )}
 
-          <h1 className="text-4xl sm:text-5xl md:text-[56px] font-extrabold text-gray-900 dark:text-white tracking-[-0.035em] leading-[1.08] mb-5">
+          <h1 className="text-3xl sm:text-5xl md:text-[56px] font-extrabold text-gray-900 dark:text-white tracking-[-0.03em] leading-[1.08] mb-3 sm:mb-4">
             {title}{' '}
             {highlight && (
               <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-teal-500 bg-clip-text text-transparent animate-gradient-x">
@@ -55,22 +55,22 @@ export default function PageHero({
           </h1>
 
           {description && (
-            <p className="text-base sm:text-xl text-gray-600 dark:text-gray-300 leading-relaxed max-w-2xl mx-auto">
+            <p className="text-sm sm:text-lg text-gray-600 dark:text-gray-300 leading-relaxed max-w-2xl mx-auto">
               {description}
             </p>
           )}
 
           {stats.length > 0 && (
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+            <div className="mt-5 sm:mt-7 flex flex-wrap items-center justify-center gap-2 sm:gap-4">
               {stats.map((stat) => (
                 <div
                   key={stat.label}
-                  className="px-4 py-2 rounded-2xl glass-card border border-indigo-200/60 dark:border-white/10 inline-flex items-center gap-2.5 shadow-sm"
+                  className="px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl sm:rounded-2xl glass-card border border-indigo-200/60 dark:border-white/10 inline-flex items-center gap-2 shadow-sm"
                 >
-                  <span className="text-sm sm:text-base font-extrabold bg-gradient-to-r from-indigo-600 to-teal-500 bg-clip-text text-transparent">
+                  <span className="text-xs sm:text-base font-extrabold bg-gradient-to-r from-indigo-600 to-teal-500 bg-clip-text text-transparent">
                     {stat.value}
                   </span>
-                  <span className="text-xs font-semibold text-gray-600 dark:text-gray-300">
+                  <span className="text-[11px] sm:text-xs font-semibold text-gray-600 dark:text-gray-300">
                     {stat.label}
                   </span>
                 </div>

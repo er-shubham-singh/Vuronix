@@ -9,7 +9,7 @@ export default function Layout({
   description = ''
 }) {
   return (
-    <div className="min-h-screen bg-white dark:bg-[#090D1A] transition-colors">
+    <div className="min-h-screen bg-white dark:bg-[#090D1A] transition-colors pb-16 lg:pb-0">
       <Helmet>
         <title>{title}</title>
         <meta name="description" content={description} />

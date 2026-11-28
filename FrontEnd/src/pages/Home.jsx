@@ -198,7 +198,7 @@ export default function Home() {
   return (
     <div className="bg-white dark:bg-[#070B14] transition-colors overflow-x-hidden">
       {/* Section 01: Centered Architectural Grid Hero with Smooth 3D Orbiting Services */}
-      <section className="relative w-full overflow-hidden bg-white dark:bg-[#070B14] pt-8 pb-14 sm:pt-12 sm:pb-20">
+      <section className="relative w-full overflow-hidden bg-white dark:bg-[#070B14] pt-4 pb-10 sm:pt-10 sm:pb-16">
         {/* Masked 80x80 Architectural Grid */}
         <div
           className="absolute inset-0 opacity-65 dark:opacity-20 pointer-events-none"
@@ -219,7 +219,7 @@ export default function Home() {
         <div className="hidden xl:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1080px] h-[540px] rounded-full border border-dashed border-teal-500/15 dark:border-teal-400/10 pointer-events-none" />
 
         <div className="relative max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="relative min-h-[430px] xl:min-h-[490px] flex flex-col items-center justify-center py-6">
+          <div className="relative min-h-[340px] sm:min-h-[410px] xl:min-h-[470px] flex flex-col items-center justify-center py-3 sm:py-6">
             {orbitFloatingServices.map((item) => (
               <OrbitServiceCapsule key={item.slug} item={item} />
             ))}
@@ -228,50 +228,50 @@ export default function Home() {
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7 }}
-              className="relative z-30 text-center max-w-2xl mx-auto px-2"
+              className="relative z-30 text-center max-w-2xl mx-auto px-1 sm:px-2"
             >
-              <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full glass-card border border-indigo-200/80 dark:border-indigo-500/30 text-indigo-700 dark:text-indigo-300 mb-6 shadow-sm">
+              <div className="inline-flex items-center gap-2 px-3 py-1 sm:px-4 sm:py-1.5 rounded-full glass-card border border-indigo-200/80 dark:border-indigo-500/30 text-indigo-700 dark:text-indigo-300 mb-3.5 sm:mb-5 shadow-sm">
                 <span className="relative flex h-2 w-2">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75" />
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-teal-500" />
                 </span>
-                <span className="uppercase tracking-[0.14em] text-[11px] font-extrabold">
+                <span className="uppercase tracking-[0.12em] sm:tracking-[0.14em] text-[10px] sm:text-[11px] font-extrabold">
                   Vuronix · Creative Partner &amp; Growth Systems
                 </span>
               </div>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-[62px] font-extrabold text-gray-900 dark:text-white tracking-[-0.035em] leading-[1.07] mb-6">
+              <h1 className="text-3xl sm:text-5xl lg:text-[60px] font-extrabold text-gray-900 dark:text-white tracking-[-0.03em] leading-[1.09] mb-3.5 sm:mb-5">
                 Scale Your Business with{' '}
                 <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-teal-500 bg-clip-text text-transparent animate-gradient-x">
                   Next-Gen Digital Systems
                 </span>
               </h1>
 
-              <p className="text-base sm:text-lg text-gray-600 dark:text-gray-300 leading-relaxed max-w-xl mx-auto mb-8">
+              <p className="text-sm sm:text-lg text-gray-600 dark:text-gray-300 leading-relaxed max-w-xl mx-auto mb-5 sm:mb-7">
                 One unified partner for custom websites &amp; 3D apps, 24/7 AI chatbots, brand identity suites, and high-converting Amazon, Flipkart &amp; Meesho operations.
               </p>
 
               {/* Premium Dual CTAs */}
-              <div className="flex flex-wrap items-center justify-center gap-4">
+              <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-4">
                 <button
                   type="button"
                   onClick={() => navigate('/services')}
-                  className="btn-sheen relative overflow-hidden px-8 py-3.5 rounded-full bg-gradient-to-r from-blue-600 via-indigo-600 to-teal-500 text-white font-extrabold text-sm sm:text-base shadow-[0_14px_34px_rgba(37,99,235,0.38)] hover:shadow-[0_18px_42px_rgba(79,70,229,0.52)] hover:-translate-y-0.5 active:scale-95 transition-all inline-flex items-center gap-2 cursor-pointer"
+                  className="btn-sheen relative overflow-hidden px-5 py-2.5 sm:px-8 sm:py-3.5 rounded-full bg-gradient-to-r from-blue-600 via-indigo-600 to-teal-500 text-white font-extrabold text-xs sm:text-base shadow-[0_10px_26px_rgba(37,99,235,0.34)] hover:shadow-[0_18px_42px_rgba(79,70,229,0.52)] hover:-translate-y-0.5 active:scale-95 transition-all inline-flex items-center gap-2 cursor-pointer"
                 >
                   <span>Explore More Services</span>
-                  <ArrowRightIcon className="w-4 h-4" />
+                  <ArrowRightIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 </button>
 
                 <button
                   type="button"
                   onClick={() => navigate('/contact')}
-                  className="px-8 py-3.5 rounded-full glass-card border border-gray-300/80 dark:border-white/15 text-gray-900 dark:text-white hover:border-indigo-500/60 hover:-translate-y-0.5 active:scale-95 font-bold text-sm sm:text-base transition-all inline-flex items-center gap-2 cursor-pointer shadow-sm"
+                  className="px-5 py-2.5 sm:px-8 sm:py-3.5 rounded-full glass-card border border-gray-300/80 dark:border-white/15 text-gray-900 dark:text-white hover:border-indigo-500/60 hover:-translate-y-0.5 active:scale-95 font-bold text-xs sm:text-base transition-all inline-flex items-center gap-2 cursor-pointer shadow-sm"
                 >
                   <span>Book Free Strategy Call</span>
                 </button>
               </div>
 
-              <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-semibold text-gray-500 dark:text-gray-400">
+              <div className="mt-4 sm:mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[11px] sm:text-xs font-semibold text-gray-500 dark:text-gray-400">
                 <span className="inline-flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-indigo-500" />
                   5 Vector Logos + Brand Kit
@@ -287,21 +287,21 @@ export default function Home() {
               </div>
 
               {/* Responsive Floating Service Chips (< xl screens) */}
-              <div className="xl:hidden flex flex-wrap justify-center gap-2.5 mt-8">
+              <div className="xl:hidden flex flex-wrap justify-center gap-2 mt-5 sm:mt-7">
                 {orbitFloatingServices.map((item, idx) => {
                   const IconComp = item.icon;
                   return (
                     <Link
                       key={item.slug}
                       to={`/services/${item.slug}`}
-                      className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-full glass-card border border-indigo-200/70 dark:border-white/15 text-xs font-bold text-gray-800 dark:text-gray-100 hover:border-indigo-500/60 transition-all animate-float-${
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-full glass-card border border-indigo-200/70 dark:border-white/15 text-[11px] sm:text-xs font-bold text-gray-800 dark:text-gray-100 hover:border-indigo-500/60 transition-all animate-float-${
                         (idx % 4) + 1
                       }`}
                     >
                       <span
-                        className={`w-5 h-5 rounded-full bg-gradient-to-br ${item.gradient} text-white flex items-center justify-center`}
+                        className={`w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-gradient-to-br ${item.gradient} text-white flex items-center justify-center`}
                       >
-                        <IconComp className="w-3 h-3" />
+                        <IconComp className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
                       </span>
                       <span>{item.title}</span>
                     </Link>
@@ -311,35 +311,35 @@ export default function Home() {
             </motion.div>
           </div>
 
-          {/* 4 Glowing Stat Cards inside Hero Fold */}
+          {/* 4 Glowing Stat Cards inside Hero Fold (Compact 2x2 on mobile) */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.18 }}
-            className="max-w-6xl mx-auto mt-6 sm:mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 relative z-30"
+            className="max-w-6xl mx-auto mt-4 sm:mt-7 grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-5 relative z-30"
           >
             {heroStats.map((stat) => {
               const StatIcon = stat.icon;
               return (
-                <TiltCard key={stat.id} intensity={7} className="rounded-[22px] h-full">
+                <TiltCard key={stat.id} intensity={7} className="rounded-2xl sm:rounded-[22px] h-full">
                   <div
-                    className={`nn-stat-card relative overflow-hidden glass-card rounded-[22px] p-5 sm:p-6 flex items-center gap-4 border border-gray-200/80 dark:border-white/10 ${stat.hoverGlow} h-full group`}
+                    className={`nn-stat-card relative overflow-hidden glass-card rounded-2xl sm:rounded-[22px] p-3 sm:p-5 flex items-center gap-2.5 sm:gap-4 border border-gray-200/80 dark:border-white/10 ${stat.hoverGlow} h-full group`}
                   >
                     <div
                       className={`absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r ${stat.accentBar} opacity-70 group-hover:opacity-100 transition-opacity`}
                     />
                     <div
-                      className={`depth-3d-md w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110 ${stat.iconBg}`}
+                      className={`depth-3d-md w-9 h-9 sm:w-13 sm:h-13 rounded-xl sm:rounded-2xl flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110 ${stat.iconBg}`}
                     >
-                      <StatIcon className="w-8 h-8" />
+                      <StatIcon className="w-5 h-5 sm:w-7 sm:h-7" />
                     </div>
                     <div className="min-w-0 depth-3d-sm">
                       <div
-                        className={`text-2xl sm:text-3xl font-extrabold leading-none tracking-tight ${stat.colorText}`}
+                        className={`text-lg sm:text-2xl lg:text-3xl font-extrabold leading-none tracking-tight ${stat.colorText}`}
                       >
                         {stat.value}
                       </div>
-                      <div className="text-xs sm:text-sm font-medium text-gray-500 dark:text-gray-400 mt-1.5 leading-snug">
+                      <div className="text-[10px] sm:text-xs font-medium text-gray-500 dark:text-gray-400 mt-1 leading-tight line-clamp-2">
                         {stat.label}
                       </div>
                     </div>
@@ -350,8 +350,8 @@ export default function Home() {
           </motion.div>
 
           {/* Silk-Edge Continuous Floating Capabilities Marquee */}
-          <div className="mt-12 sm:mt-14 pt-6 border-t border-gray-200/70 dark:border-slate-800/80 relative z-20">
-            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-center text-indigo-600 dark:text-teal-400 mb-5">
+          <div className="mt-7 sm:mt-12 pt-4 sm:pt-6 border-t border-gray-200/70 dark:border-slate-800/80 relative z-20">
+            <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-center text-indigo-600 dark:text-teal-400 mb-3.5 sm:mb-5">
               Vuronix Capabilities in Motion
             </p>
             <div className="overflow-hidden relative w-full marquee-mask py-1">
@@ -381,12 +381,12 @@ export default function Home() {
       <ServicesShowcase showBento />
 
       {/* Section 03: Featured Work Section (Distinct Crisp Pure White / Obsidian Surface) */}
-      <section className="py-16 sm:py-20 bg-white dark:bg-[#070B14] border-t-2 border-teal-300/80 dark:border-teal-500/40 shadow-[inset_0_12px_28px_-14px_rgba(20,184,166,0.14)] dark:shadow-[inset_0_12px_32px_-12px_rgba(20,184,166,0.2)] relative overflow-hidden">
+      <section className="py-10 sm:py-16 bg-white dark:bg-[#070B14] border-t-2 border-teal-300/80 dark:border-teal-500/40 shadow-[inset_0_12px_28px_-14px_rgba(20,184,166,0.14)] dark:shadow-[inset_0_12px_32px_-12px_rgba(20,184,166,0.2)] relative overflow-hidden">
         <div className="absolute top-10 right-0 w-72 h-72 bg-teal-400/15 dark:bg-teal-500/10 rounded-full blur-[110px] pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           {/* Clear Mobile Section Marker */}
-          <div className="flex items-center gap-3 mb-6">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50 dark:bg-slate-900 border border-teal-300/80 dark:border-teal-400/40 text-teal-700 dark:text-teal-300 text-[10px] sm:text-xs font-extrabold uppercase tracking-widest shadow-sm">
+          <div className="flex items-center gap-3 mb-4 sm:mb-6">
+            <div className="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-teal-50 dark:bg-slate-900 border border-teal-300/80 dark:border-teal-400/40 text-teal-700 dark:text-teal-300 text-[10px] sm:text-xs font-extrabold uppercase tracking-widest shadow-sm">
               <span className="w-2 h-2 rounded-full bg-teal-500 animate-pulse" />
               <span>03 · VERIFIED DELIVERIES</span>
             </div>
@@ -398,20 +398,20 @@ export default function Home() {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
             viewport={{ once: true }}
-            className="text-center mb-10 sm:mb-14"
+            className="text-center mb-7 sm:mb-12"
           >
-            <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 dark:text-white mb-4">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-900 dark:text-white mb-2 sm:mb-3">
               Featured{' '}
               <span className="bg-gradient-to-r from-indigo-600 to-teal-500 bg-clip-text text-transparent">
                 Client Work
               </span>
             </h2>
-            <p className="text-base sm:text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+            <p className="text-sm sm:text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
               Discover how we&apos;ve helped businesses transform their digital presence and achieve remarkable results.
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
             {featuredProjects.map((project, index) => (
               <motion.div
                 key={project.id}
@@ -480,7 +480,7 @@ export default function Home() {
             ))}
           </div>
 
-          <div className="text-center mt-10 sm:mt-12">
+          <div className="text-center mt-7 sm:mt-10">
             <Button variant="secondary" size="lg" as={Link} to="/we-worked">
               View All Completed Projects
             </Button>
@@ -489,12 +489,12 @@ export default function Home() {
       </section>
 
       {/* Section 04: Featured Courses Section (Distinct Soft Teal/Cyan Surface) */}
-      <section className="py-16 sm:py-20 bg-[#E6FBF7] dark:bg-[#0D212B] border-t-2 border-cyan-300/80 dark:border-cyan-400/40 shadow-[inset_0_12px_28px_-14px_rgba(6,182,212,0.16)] dark:shadow-[inset_0_12px_32px_-12px_rgba(6,182,212,0.22)] relative overflow-hidden">
+      <section className="py-10 sm:py-16 bg-[#E6FBF7] dark:bg-[#0D212B] border-t-2 border-cyan-300/80 dark:border-cyan-400/40 shadow-[inset_0_12px_28px_-14px_rgba(6,182,212,0.16)] dark:shadow-[inset_0_12px_32px_-12px_rgba(6,182,212,0.22)] relative overflow-hidden">
         <div className="absolute -bottom-16 -left-16 w-72 h-72 bg-cyan-400/20 dark:bg-cyan-500/15 rounded-full blur-[110px] pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           {/* Clear Mobile Section Marker */}
-          <div className="flex items-center gap-3 mb-6">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-cyan-300/80 dark:border-cyan-400/40 text-cyan-800 dark:text-cyan-300 text-[10px] sm:text-xs font-extrabold uppercase tracking-widest shadow-sm">
+          <div className="flex items-center gap-3 mb-4 sm:mb-6">
+            <div className="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-white dark:bg-slate-900 border border-cyan-300/80 dark:border-cyan-400/40 text-cyan-800 dark:text-cyan-300 text-[10px] sm:text-xs font-extrabold uppercase tracking-widest shadow-sm">
               <span className="w-2 h-2 rounded-full bg-cyan-500 animate-pulse" />
               <span>04 · ACADEMY &amp; TRAINING</span>
             </div>
@@ -506,17 +506,17 @@ export default function Home() {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
             viewport={{ once: true }}
-            className="text-center mb-10 sm:mb-14"
+            className="text-center mb-7 sm:mb-12"
           >
-            <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 dark:text-white mb-4">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-900 dark:text-white mb-2 sm:mb-3">
               Featured Professional Courses
             </h2>
-            <p className="text-base sm:text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+            <p className="text-sm sm:text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
               Ready to learn MERN Full Stack, Python, UI/UX, or WordPress? We teach practical, project-based courses at highly affordable Indian prices.
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
             {courses.map((course, index) => (
               <CourseCard
                 key={course.id}
@@ -530,7 +530,7 @@ export default function Home() {
       </section>
 
       {/* Section 05: Bottom CTA Section */}
-      <section className="relative overflow-hidden py-16 sm:py-24 bg-gradient-to-r from-indigo-600 via-blue-600 to-teal-500 animate-gradient-x border-t-2 border-white/25">
+      <section className="relative overflow-hidden py-10 sm:py-18 bg-gradient-to-r from-indigo-600 via-blue-600 to-teal-500 animate-gradient-x border-t-2 border-white/25">
         <div className="absolute -top-20 left-10 w-64 h-64 bg-white/10 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute -bottom-20 right-10 w-72 h-72 bg-teal-300/20 rounded-full blur-3xl pointer-events-none" />
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -540,13 +540,13 @@ export default function Home() {
             transition={{ duration: 0.7 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-3xl md:text-5xl font-extrabold text-white mb-4 tracking-tight">
+            <h2 className="text-2xl sm:text-3xl md:text-5xl font-extrabold text-white mb-2.5 sm:mb-4 tracking-tight">
               Ready to Transform Your Digital Presence?
             </h2>
-            <p className="text-base sm:text-xl text-indigo-100 mb-8 max-w-2xl mx-auto">
+            <p className="text-sm sm:text-xl text-indigo-100 mb-6 sm:mb-8 max-w-2xl mx-auto">
               Let&apos;s discuss your project and create something extraordinary together.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
               <Button variant="secondary" size="lg" as={Link} to="/contact">
                 Start Your Project
               </Button>
