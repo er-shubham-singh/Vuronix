@@ -45,7 +45,7 @@ export default function CourseDetail() {
   return (
     <div className="bg-white dark:bg-[#090D1A] transition-colors">
       {/* Architectural Hero */}
-      <section className="relative overflow-hidden py-16 sm:py-20 bg-gradient-to-b from-slate-50/80 via-white to-white dark:from-[#090D1A] dark:via-[#0B1124] dark:to-[#090D1A] border-b border-gray-200/70 dark:border-slate-800/80">
+      <section className="relative overflow-hidden py-10 sm:py-16 bg-gradient-to-b from-slate-50/80 via-white to-white dark:from-[#090D1A] dark:via-[#0B1124] dark:to-[#090D1A] border-b border-gray-200/70 dark:border-slate-800/80">
         <div
           className="absolute inset-0 opacity-60 dark:opacity-20 pointer-events-none"
           style={{
@@ -65,13 +65,13 @@ export default function CourseDetail() {
           >
             <Link
               to="/courses"
-              className="inline-flex items-center text-indigo-600 dark:text-teal-400 hover:underline font-semibold mb-6"
+              className="inline-flex items-center text-xs sm:text-sm text-indigo-600 dark:text-teal-400 hover:underline font-semibold mb-4 sm:mb-6"
             >
-              <ArrowLeftIcon className="h-4 w-4 mr-2" />
+              <ArrowLeftIcon className="h-4 w-4 mr-1.5" />
               Back to Courses
             </Link>
 
-            <div className="flex flex-col md:flex-row md:items-center gap-6">
+            <div className="flex flex-col md:flex-row md:items-center gap-4 sm:gap-6">
               <div className="animate-float-1 w-max">
                 <CourseIconStage courseId={course.id} />
               </div>
@@ -84,10 +84,10 @@ export default function CourseDetail() {
                     {course.syllabus.length} Modules
                   </span>
                 </div>
-                <h1 className="text-3xl md:text-5xl font-extrabold text-gray-900 dark:text-white mt-3 mb-3">
+                <h1 className="text-2xl sm:text-3xl md:text-5xl font-extrabold text-gray-900 dark:text-white mt-2.5 mb-2">
                   {course.title}
                 </h1>
-                <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
+                <div className="flex items-center gap-2 text-xs sm:text-sm text-gray-600 dark:text-gray-400">
                   <ClockIcon className="h-4 w-4 text-indigo-600 dark:text-teal-400 animate-pulse" />
                   <span>Live Mentor-Led Batches · Duration: {course.duration}</span>
                 </div>
@@ -98,17 +98,17 @@ export default function CourseDetail() {
       </section>
 
       {/* Main Details Grid */}
-      <section className="py-16 sm:py-20 bg-[#EEF2FF] dark:bg-[#111936] border-t-2 border-indigo-300/80 dark:border-indigo-500/40">
+      <section className="py-10 sm:py-16 bg-[#EEF2FF] dark:bg-[#111936] border-t-2 border-indigo-300/80 dark:border-indigo-500/40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-12 gap-12 items-start">
+          <div className="grid lg:grid-cols-12 gap-7 sm:gap-10 items-start">
             {/* Left Column: Description & Syllabus */}
-            <div className="lg:col-span-7 space-y-8">
-              <TiltCard intensity={3} className="rounded-3xl">
-                <div className="glass-card rounded-3xl p-6 sm:p-8">
-                  <h2 className="text-2xl font-extrabold text-gray-900 dark:text-white mb-4">
+            <div className="lg:col-span-7 space-y-6 sm:space-y-8">
+              <TiltCard intensity={3} className="rounded-2xl sm:rounded-3xl">
+                <div className="glass-card rounded-2xl sm:rounded-3xl p-5 sm:p-7">
+                  <h2 className="text-xl sm:text-2xl font-extrabold text-gray-900 dark:text-white mb-2.5 sm:mb-4">
                     Course Overview
                   </h2>
-                  <p className="text-gray-600 dark:text-gray-300 leading-relaxed mb-6">
+                  <p className="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed mb-4 sm:mb-6">
                     {course.description}
                   </p>
 

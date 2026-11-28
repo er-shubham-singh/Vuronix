@@ -36,7 +36,7 @@ export default function ServiceDetail() {
   return (
     <div className="bg-white dark:bg-[#090D1A] transition-colors">
       {/* Architectural Hero */}
-      <section className="relative overflow-hidden py-16 sm:py-20 bg-gradient-to-b from-slate-50/80 via-white to-white dark:from-[#090D1A] dark:via-[#0B1124] dark:to-[#090D1A] border-b border-gray-200/70 dark:border-slate-800/80">
+      <section className="relative overflow-hidden py-10 sm:py-16 bg-gradient-to-b from-slate-50/80 via-white to-white dark:from-[#090D1A] dark:via-[#0B1124] dark:to-[#090D1A] border-b border-gray-200/70 dark:border-slate-800/80">
         <div
           className="absolute inset-0 opacity-60 dark:opacity-20 pointer-events-none"
           style={{
@@ -56,31 +56,31 @@ export default function ServiceDetail() {
           >
             <Link
               to="/services"
-              className="inline-flex items-center text-indigo-600 dark:text-teal-400 hover:underline font-semibold mb-6"
+              className="inline-flex items-center text-xs sm:text-sm text-indigo-600 dark:text-teal-400 hover:underline font-semibold mb-4 sm:mb-6"
             >
-              <ArrowLeftIcon className="h-4 w-4 mr-2" />
+              <ArrowLeftIcon className="h-4 w-4 mr-1.5" />
               Back to Services
             </Link>
 
-            <div className="flex flex-col sm:flex-row sm:items-center gap-5 mb-6">
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-600 via-blue-600 to-teal-500 text-white flex items-center justify-center shadow-[0_14px_34px_rgba(79,70,229,0.35)] animate-float-1 shrink-0">
-                <ServiceIcon iconName={service.iconName} className="w-8 h-8" />
+            <div className="flex flex-col sm:flex-row sm:items-center gap-3.5 sm:gap-5 mb-4 sm:mb-6">
+              <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-indigo-600 via-blue-600 to-teal-500 text-white flex items-center justify-center shadow-[0_14px_34px_rgba(79,70,229,0.35)] animate-float-1 shrink-0">
+                <ServiceIcon iconName={service.iconName} className="w-6 h-6 sm:w-8 sm:h-8" />
               </div>
               <div>
-                <div className="flex flex-wrap items-center gap-2 mb-2">
+                <div className="flex flex-wrap items-center gap-2 mb-1.5">
                   <Badge variant="info">{service.badge}</Badge>
                   <Badge variant="default">{service.timeline}</Badge>
                 </div>
-                <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-gray-900 dark:text-white">
+                <h1 className="text-2xl sm:text-4xl md:text-5xl font-extrabold text-gray-900 dark:text-white leading-tight">
                   {service.title}
                 </h1>
-                <p className="text-sm text-indigo-600 dark:text-teal-400 font-bold mt-2">
+                <p className="text-xs sm:text-sm text-indigo-600 dark:text-teal-400 font-bold mt-1.5">
                   Call us: +91 93896 44165
                 </p>
               </div>
             </div>
 
-            <p className="text-lg sm:text-xl text-gray-600 dark:text-gray-300 leading-relaxed">
+            <p className="text-sm sm:text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
               {service.fullDescription || service.shortDescription}
             </p>
           </motion.div>
@@ -88,14 +88,14 @@ export default function ServiceDetail() {
       </section>
 
       {/* Problem Statement */}
-      <section className="py-14 bg-[#EEF2FF] dark:bg-[#111936] border-t-2 border-indigo-300/80 dark:border-indigo-500/40">
+      <section className="py-10 sm:py-14 bg-[#EEF2FF] dark:bg-[#111936] border-t-2 border-indigo-300/80 dark:border-indigo-500/40">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <TiltCard intensity={4} className="rounded-3xl">
-            <div className="glass-card rounded-3xl p-7 sm:p-8">
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white mb-4">
+          <TiltCard intensity={4} className="rounded-2xl sm:rounded-3xl">
+            <div className="glass-card rounded-2xl sm:rounded-3xl p-5 sm:p-8">
+              <h2 className="text-xl sm:text-3xl font-extrabold text-gray-900 dark:text-white mb-2.5 sm:mb-4">
                 The Challenge
               </h2>
-              <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
+              <p className="text-sm sm:text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
                 {service.problemStatement}
               </p>
             </div>
@@ -104,18 +104,18 @@ export default function ServiceDetail() {
       </section>
 
       {/* Process */}
-      <section className="py-16 bg-white dark:bg-[#070B14] border-t-2 border-teal-300/80 dark:border-teal-500/40">
+      <section className="py-10 sm:py-16 bg-white dark:bg-[#070B14] border-t-2 border-teal-300/80 dark:border-teal-500/40">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-extrabold text-gray-900 dark:text-white mb-4">
+          <div className="text-center mb-7 sm:mb-12">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white mb-2 sm:mb-3">
               Our Process
             </h2>
-            <p className="text-lg text-gray-600 dark:text-gray-300">
+            <p className="text-sm sm:text-lg text-gray-600 dark:text-gray-300">
               A structured approach that ensures successful project delivery.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
             {service.process.map((step, index) => (
               <motion.div
                 key={index}
@@ -125,15 +125,15 @@ export default function ServiceDetail() {
                 transition={{ duration: 0.45, delay: index * 0.08 }}
                 className="h-full"
               >
-                <TiltCard intensity={7} className="h-full rounded-3xl">
-                  <div className="glass-card rounded-3xl text-center p-6 h-full">
-                    <div className="w-12 h-12 bg-gradient-to-r from-indigo-600 to-teal-500 text-white rounded-full flex items-center justify-center text-lg font-extrabold mx-auto mb-4 shadow-md">
+                <TiltCard intensity={7} className="h-full rounded-2xl sm:rounded-3xl">
+                  <div className="glass-card rounded-2xl sm:rounded-3xl text-center p-4 sm:p-6 h-full">
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-r from-indigo-600 to-teal-500 text-white rounded-full flex items-center justify-center text-sm sm:text-lg font-extrabold mx-auto mb-3 shadow-md">
                       {index + 1}
                     </div>
-                    <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2">
+                    <h3 className="text-sm sm:text-lg font-bold text-gray-900 dark:text-white mb-1.5">
                       {step.step}
                     </h3>
-                    <p className="text-sm text-gray-600 dark:text-gray-300">
+                    <p className="text-[11px] sm:text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
                       {step.description}
                     </p>
                   </div>
@@ -145,15 +145,15 @@ export default function ServiceDetail() {
       </section>
 
       {/* Features & Technologies */}
-      <section className="py-16 bg-[#E6FBF7] dark:bg-[#0D212B] border-t-2 border-cyan-300/80 dark:border-cyan-400/40">
+      <section className="py-10 sm:py-16 bg-[#E6FBF7] dark:bg-[#0D212B] border-t-2 border-cyan-300/80 dark:border-cyan-400/40">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-10">
-            <TiltCard intensity={4} className="rounded-3xl h-full">
-              <div className="glass-card rounded-3xl p-7 h-full">
-                <h2 className="text-2xl font-extrabold text-gray-900 dark:text-white mb-6">
+          <div className="grid lg:grid-cols-2 gap-6 sm:gap-10">
+            <TiltCard intensity={4} className="rounded-2xl sm:rounded-3xl h-full">
+              <div className="glass-card rounded-2xl sm:rounded-3xl p-5 sm:p-7 h-full">
+                <h2 className="text-xl sm:text-2xl font-extrabold text-gray-900 dark:text-white mb-4 sm:mb-6">
                   What&apos;s Included
                 </h2>
-                <div className="space-y-4">
+                <div className="space-y-3 sm:space-y-4">
                   {service.features.map((feature, index) => (
                     <div key={index} className="flex items-start">
                       <CheckIcon className="h-5 w-5 text-indigo-600 dark:text-teal-400 mr-3 mt-0.5 flex-shrink-0" />

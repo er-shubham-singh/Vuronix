@@ -48,10 +48,10 @@ export default function OurTeam() {
       />
 
       {/* Team Cards Section */}
-      <section className="py-16 sm:py-20 bg-[#EEF2FF] dark:bg-[#111936] border-t-2 border-indigo-300/80 dark:border-indigo-500/40 relative overflow-hidden">
+      <section className="py-10 sm:py-16 bg-[#EEF2FF] dark:bg-[#111936] border-t-2 border-indigo-300/80 dark:border-indigo-500/40 relative overflow-hidden">
         <div className="absolute top-20 left-0 w-72 h-72 bg-indigo-500/10 rounded-full blur-[110px] pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             {teamMembers.map((member, idx) => (
               <motion.div
                 key={member.id}
@@ -61,10 +61,10 @@ export default function OurTeam() {
                 transition={{ duration: 0.5, delay: idx * 0.08 }}
                 className="h-full"
               >
-                <TiltCard intensity={7} className="h-full rounded-3xl">
-                  <div className="glass-card rounded-3xl overflow-hidden h-full flex flex-col justify-between group hover:border-indigo-400/60">
+                <TiltCard intensity={7} className="h-full rounded-2xl sm:rounded-3xl">
+                  <div className="glass-card rounded-2xl sm:rounded-3xl overflow-hidden h-full flex flex-col justify-between group hover:border-indigo-400/60">
                     <div>
-                      <div className="relative h-72 bg-slate-100 dark:bg-slate-900 overflow-hidden border-b border-gray-200/70 dark:border-white/10">
+                      <div className="relative h-56 sm:h-64 bg-slate-100 dark:bg-slate-900 overflow-hidden border-b border-gray-200/70 dark:border-white/10">
                         <img
                           src={member.image}
                           alt={member.name}
@@ -76,34 +76,34 @@ export default function OurTeam() {
                           }}
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent" />
-                        <div className="absolute bottom-3 left-4 right-4">
+                        <div className="absolute bottom-2.5 left-3.5 right-3.5">
                           <span className="inline-block px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-md text-white text-[10px] font-bold uppercase tracking-wider border border-white/25">
                             {member.role}
                           </span>
                         </div>
                       </div>
 
-                      <div className="p-6">
-                        <h3 className="text-xl font-extrabold text-gray-900 dark:text-white mb-1 group-hover:text-indigo-600 dark:group-hover:text-teal-400 transition-colors">
+                      <div className="p-4 sm:p-5">
+                        <h3 className="text-lg sm:text-xl font-extrabold text-gray-900 dark:text-white mb-0.5 group-hover:text-indigo-600 dark:group-hover:text-teal-400 transition-colors">
                           {member.name}
                         </h3>
 
-                        <div className="text-xs text-indigo-600 dark:text-teal-400 font-semibold mb-3">
+                        <div className="text-xs text-indigo-600 dark:text-teal-400 font-semibold mb-2">
                           {member.degree}
                         </div>
 
-                        <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+                        <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
                           {member.bio}
                         </p>
                       </div>
                     </div>
 
-                    <div className="px-6 py-4 border-t border-gray-200/60 dark:border-white/10 flex items-center justify-center gap-3">
+                    <div className="px-4 sm:px-5 py-3 border-t border-gray-200/60 dark:border-white/10 flex items-center justify-center gap-3">
                       <a
                         href={member.linkedin}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="p-2.5 text-gray-500 dark:text-gray-400 bg-slate-100 dark:bg-slate-800 hover:text-white hover:bg-indigo-600 rounded-full transition-all hover:scale-110"
+                        className="p-2 text-gray-500 dark:text-gray-400 bg-slate-100 dark:bg-slate-800 hover:text-white hover:bg-indigo-600 rounded-full transition-all hover:scale-110"
                         aria-label={`${member.name} LinkedIn`}
                       >
                         <LinkedInIcon className="h-4 w-4" />
@@ -112,7 +112,7 @@ export default function OurTeam() {
                         href={member.instagram}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="p-2.5 text-gray-500 dark:text-gray-400 bg-slate-100 dark:bg-slate-800 hover:text-white hover:bg-pink-600 rounded-full transition-all hover:scale-110"
+                        className="p-2 text-gray-500 dark:text-gray-400 bg-slate-100 dark:bg-slate-800 hover:text-white hover:bg-pink-600 rounded-full transition-all hover:scale-110"
                         aria-label={`${member.name} Instagram`}
                       >
                         <InstagramIcon className="h-4 w-4" />
@@ -127,16 +127,16 @@ export default function OurTeam() {
       </section>
 
       {/* Culture Section */}
-      <section className="py-16 sm:py-20 bg-[#E6FBF7] dark:bg-[#0D212B] border-t-2 border-teal-300/80 dark:border-teal-500/40">
+      <section className="py-10 sm:py-16 bg-[#E6FBF7] dark:bg-[#0D212B] border-t-2 border-teal-300/80 dark:border-teal-500/40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-14">
-            <h2 className="text-3xl font-extrabold text-gray-900 dark:text-white">Our Values</h2>
-            <p className="text-gray-600 dark:text-gray-300 mt-2">
+          <div className="text-center mb-7 sm:mb-12">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">Our Values</h2>
+            <p className="text-sm sm:text-base text-gray-600 dark:text-gray-300 mt-1.5">
               What drives Vuronix and our team
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
             {cultureHighlights.map((val, idx) => {
               const CultureIcon = cultureIcons[idx % cultureIcons.length];
               return (
@@ -148,19 +148,19 @@ export default function OurTeam() {
                   transition={{ duration: 0.45, delay: idx * 0.08 }}
                   className="h-full"
                 >
-                  <TiltCard intensity={8} className="h-full rounded-3xl">
-                    <div className="glass-card rounded-3xl p-6 text-center h-full group hover:border-indigo-400/60">
+                  <TiltCard intensity={8} className="h-full rounded-2xl sm:rounded-3xl">
+                    <div className="glass-card rounded-2xl sm:rounded-3xl p-4 sm:p-6 text-center h-full group hover:border-indigo-400/60">
                       <div
-                        className={`depth-3d-md w-14 h-14 mx-auto mb-5 rounded-2xl bg-gradient-to-br from-indigo-600 to-teal-500 text-white flex items-center justify-center shadow-lg shadow-indigo-500/25 group-hover:scale-110 group-hover:rotate-6 transition-transform animate-float-${
+                        className={`depth-3d-md w-11 h-11 sm:w-14 sm:h-14 mx-auto mb-3 sm:mb-5 rounded-xl sm:rounded-2xl bg-gradient-to-br from-indigo-600 to-teal-500 text-white flex items-center justify-center shadow-lg shadow-indigo-500/25 group-hover:scale-110 group-hover:rotate-6 transition-transform animate-float-${
                           (idx % 4) + 1
                         }`}
                       >
-                        <CultureIcon className="w-7 h-7" />
+                        <CultureIcon className="w-5 h-5 sm:w-7 sm:h-7" />
                       </div>
-                      <h4 className="depth-3d-sm text-lg font-bold text-gray-900 dark:text-white mb-2">
+                      <h4 className="depth-3d-sm text-sm sm:text-lg font-bold text-gray-900 dark:text-white mb-1 sm:mb-2">
                         {val.title}
                       </h4>
-                      <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                      <p className="text-[11px] sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
                         {val.description}
                       </p>
                     </div>

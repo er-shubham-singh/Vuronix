@@ -133,15 +133,15 @@ export default function FAQ() {
       />
 
       {/* Category Filter + Search */}
-      <section className="py-8 bg-[#EEF2FF] dark:bg-[#111936] border-t-2 border-indigo-300/80 dark:border-indigo-500/40">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex flex-wrap gap-2">
+      <section className="py-5 sm:py-7 bg-[#EEF2FF] dark:bg-[#111936] border-t-2 border-indigo-300/80 dark:border-indigo-500/40">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-3 sm:gap-4">
+          <div className="flex flex-wrap justify-center md:justify-start gap-2">
             {categories.map((cat) => (
               <button
                 key={cat}
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                className={`px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
                   selectedCategory === cat
                     ? 'bg-gradient-to-r from-indigo-600 to-teal-500 text-white shadow-sm'
                     : 'glass-card text-gray-700 dark:text-gray-200 hover:border-indigo-400/50'
@@ -153,23 +153,23 @@ export default function FAQ() {
           </div>
 
           <div className="relative w-full md:w-64 shrink-0">
-            <Search className="w-4 h-4 text-indigo-500 absolute left-3.5 top-3 pointer-events-none" />
+            <Search className="w-4 h-4 text-indigo-500 absolute left-3.5 top-2.5 sm:top-3 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search questions..."
               aria-label="Search FAQs"
-              className="w-full pl-10 pr-4 py-2.5 rounded-full glass-card text-xs text-gray-900 dark:text-gray-100 placeholder-gray-400 focus:outline-none focus:border-indigo-500"
+              className="w-full pl-10 pr-4 py-2 sm:py-2.5 rounded-full glass-card text-xs text-gray-900 dark:text-gray-100 placeholder-gray-400 focus:outline-none focus:border-indigo-500"
             />
           </div>
         </div>
       </section>
 
       {/* FAQ Section */}
-      <section className="py-16 sm:py-20 bg-white dark:bg-[#070B14] border-t-2 border-teal-300/80 dark:border-teal-500/40">
+      <section className="py-10 sm:py-16 bg-white dark:bg-[#070B14] border-t-2 border-teal-300/80 dark:border-teal-500/40">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="space-y-10">
+          <div className="space-y-7 sm:space-y-10">
             {filteredFaq.map((category, categoryIndex) => (
               <motion.div
                 key={category.category}

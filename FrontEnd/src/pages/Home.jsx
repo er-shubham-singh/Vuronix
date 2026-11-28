@@ -329,7 +329,7 @@ export default function Home() {
                       className={`absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r ${stat.accentBar} opacity-70 group-hover:opacity-100 transition-opacity`}
                     />
                     <div
-                      className={`depth-3d-md w-9 h-9 sm:w-13 sm:h-13 rounded-xl sm:rounded-2xl flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110 ${stat.iconBg}`}
+                      className={`depth-3d-md w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110 ${stat.iconBg}`}
                     >
                       <StatIcon className="w-5 h-5 sm:w-7 sm:h-7" />
                     </div>
@@ -530,7 +530,7 @@ export default function Home() {
       </section>
 
       {/* Section 05: Bottom CTA Section */}
-      <section className="relative overflow-hidden py-10 sm:py-18 bg-gradient-to-r from-indigo-600 via-blue-600 to-teal-500 animate-gradient-x border-t-2 border-white/25">
+      <section className="relative overflow-hidden py-10 sm:py-16 bg-gradient-to-r from-indigo-600 via-blue-600 to-teal-500 animate-gradient-x border-t-2 border-white/25">
         <div className="absolute -top-20 left-10 w-64 h-64 bg-white/10 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute -bottom-20 right-10 w-72 h-72 bg-teal-300/20 rounded-full blur-3xl pointer-events-none" />
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">

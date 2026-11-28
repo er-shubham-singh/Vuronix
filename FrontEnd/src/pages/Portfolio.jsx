@@ -34,9 +34,9 @@ export default function Portfolio() {
       />
 
       {/* Filters */}
-      <section className="py-8 bg-[#EEF2FF] dark:bg-[#111936] border-t-2 border-indigo-300/80 dark:border-indigo-500/40">
+      <section className="py-5 sm:py-7 bg-[#EEF2FF] dark:bg-[#111936] border-t-2 border-indigo-300/80 dark:border-indigo-500/40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row gap-6">
+          <div className="flex flex-col md:flex-row gap-4 sm:gap-6">
             <div>
               <label className="block text-[11px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-2">
                 Industry
@@ -83,13 +83,13 @@ export default function Portfolio() {
       </section>
 
       {/* Projects Grid */}
-      <section className="py-16 bg-[#E6FBF7] dark:bg-[#0D212B] border-t-2 border-teal-300/80 dark:border-teal-500/40">
+      <section className="py-10 sm:py-16 bg-[#E6FBF7] dark:bg-[#0D212B] border-t-2 border-teal-300/80 dark:border-teal-500/40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.4 }}
-            className="text-center mb-8"
+            className="text-center mb-5 sm:mb-8"
           >
             <p className="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
               Showing {filteredProjects.length} of {portfolioProjects.length} projects
