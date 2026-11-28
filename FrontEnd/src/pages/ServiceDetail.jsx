@@ -6,6 +6,7 @@ import Button from '../components/ui/Button';
 import Badge from '../components/ui/Badge';
 import TiltCard from '../components/ui/TiltCard';
 import CtaBanner from '../components/ui/CtaBanner';
+import ServiceIcon from '../components/services/ServiceIcon';
 import { services } from '../data/services';
 import { projects } from '../data/projects';
 
@@ -61,8 +62,10 @@ export default function ServiceDetail() {
               Back to Services
             </Link>
 
-            <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-6">
-              <span className="text-5xl animate-float-1">{service.icon}</span>
+            <div className="flex flex-col sm:flex-row sm:items-center gap-5 mb-6">
+              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-600 via-blue-600 to-teal-500 text-white flex items-center justify-center shadow-[0_14px_34px_rgba(79,70,229,0.35)] animate-float-1 shrink-0">
+                <ServiceIcon iconName={service.iconName} className="w-8 h-8" />
+              </div>
               <div>
                 <div className="flex flex-wrap items-center gap-2 mb-2">
                   <Badge variant="info">{service.badge}</Badge>
@@ -85,7 +88,7 @@ export default function ServiceDetail() {
       </section>
 
       {/* Problem Statement */}
-      <section className="py-14 bg-white dark:bg-[#0B1020]">
+      <section className="py-14 bg-[#EEF2FF] dark:bg-[#111936] border-t-2 border-indigo-300/80 dark:border-indigo-500/40">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <TiltCard intensity={4} className="rounded-3xl">
             <div className="glass-card rounded-3xl p-7 sm:p-8">
@@ -101,7 +104,7 @@ export default function ServiceDetail() {
       </section>
 
       {/* Process */}
-      <section className="py-16 bg-slate-50/70 dark:bg-[#090D1A]">
+      <section className="py-16 bg-white dark:bg-[#070B14] border-t-2 border-teal-300/80 dark:border-teal-500/40">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-extrabold text-gray-900 dark:text-white mb-4">
@@ -142,7 +145,7 @@ export default function ServiceDetail() {
       </section>
 
       {/* Features & Technologies */}
-      <section className="py-16 bg-white dark:bg-[#0B1020]">
+      <section className="py-16 bg-[#E6FBF7] dark:bg-[#0D212B] border-t-2 border-cyan-300/80 dark:border-cyan-400/40">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-10">
             <TiltCard intensity={4} className="rounded-3xl h-full">
@@ -285,7 +288,7 @@ export default function ServiceDetail() {
         description="Let's discuss your specific goals and craft a high-impact roadmap."
         primaryLabel="Request Proposal"
         primaryTo="/contact"
-        secondaryLabel="All 16 Services"
+        secondaryLabel="Explore More Services"
         secondaryTo="/services"
       />
     </div>

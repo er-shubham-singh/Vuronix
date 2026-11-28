@@ -34,7 +34,7 @@ export default function Portfolio() {
       />
 
       {/* Filters */}
-      <section className="py-8 bg-white dark:bg-[#0B1020] border-b border-gray-200/70 dark:border-slate-800/80">
+      <section className="py-8 bg-[#EEF2FF] dark:bg-[#111936] border-t-2 border-indigo-300/80 dark:border-indigo-500/40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row gap-6">
             <div>
@@ -83,7 +83,7 @@ export default function Portfolio() {
       </section>
 
       {/* Projects Grid */}
-      <section className="py-16 bg-slate-50/70 dark:bg-[#090D1A]">
+      <section className="py-16 bg-[#E6FBF7] dark:bg-[#0D212B] border-t-2 border-teal-300/80 dark:border-teal-500/40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0 }}
@@ -96,7 +96,7 @@ export default function Portfolio() {
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
             {filteredProjects.map((project, index) => (
               <motion.div
                 key={project.id}
@@ -105,56 +105,60 @@ export default function Portfolio() {
                 transition={{ duration: 0.45, delay: index * 0.08 }}
                 className="h-full"
               >
-                <TiltCard intensity={6} className="h-full rounded-3xl">
-                  <div className="glass-card rounded-3xl h-full overflow-hidden flex flex-col justify-between group hover:border-indigo-400/60">
+                <TiltCard intensity={6} className="h-full rounded-2xl">
+                  <div className="glass-card rounded-2xl h-full overflow-hidden flex flex-col justify-between group hover:border-indigo-400/60">
                     <div>
-                      <div className="relative h-48 overflow-hidden">
+                      <div className="relative h-44 sm:h-48 overflow-hidden">
                         <img
                           src={project.image}
                           alt={project.title}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent" />
-                        <div className="absolute top-3 left-3 flex gap-2">
-                          <Badge variant="default">{project.industry}</Badge>
-                          <Badge variant="info">{project.service}</Badge>
+                        <div className="absolute top-3 left-3 right-3 flex flex-wrap gap-1.5">
+                          <Badge variant="default" className="!text-[10px] !px-2 !py-0.5">
+                            {project.industry}
+                          </Badge>
+                          <Badge variant="info" className="!text-[10px] !px-2 !py-0.5">
+                            {project.service}
+                          </Badge>
                         </div>
                       </div>
-                      <div className="p-6">
-                        <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2 group-hover:text-indigo-600 dark:group-hover:text-teal-400 transition-colors">
+                      <div className="p-5 sm:p-6">
+                        <h3 className="text-base sm:text-lg font-extrabold text-gray-900 dark:text-white mb-2 group-hover:text-indigo-600 dark:group-hover:text-teal-400 transition-colors truncate">
                           {project.title}
                         </h3>
-                        <p className="text-gray-600 dark:text-gray-300 mb-4 text-sm leading-relaxed">
+                        <p className="text-gray-600 dark:text-gray-300 mb-4 text-xs leading-relaxed line-clamp-3">
                           {project.description}
                         </p>
 
-                        <div className="grid grid-cols-2 gap-3 mb-4">
+                        <div className="grid grid-cols-2 gap-2 mb-4">
                           {project.results.slice(0, 2).map((result, idx) => (
                             <div
                               key={idx}
-                              className="text-center p-2.5 rounded-2xl bg-indigo-50/70 dark:bg-slate-800/70 border border-indigo-100/80 dark:border-white/5"
+                              className="text-center p-2.5 rounded-xl bg-indigo-50/70 dark:bg-slate-800/70 border border-indigo-100/80 dark:border-white/5"
                             >
-                              <div className="text-lg font-extrabold bg-gradient-to-r from-indigo-600 to-teal-500 bg-clip-text text-transparent">
+                              <div className="text-sm font-extrabold bg-gradient-to-r from-indigo-600 to-teal-500 bg-clip-text text-transparent">
                                 {result.value}
                               </div>
-                              <div className="text-xs text-gray-500 dark:text-gray-400">
+                              <div className="text-[10px] text-gray-500 dark:text-gray-400 line-clamp-1">
                                 {result.metric}
                               </div>
                             </div>
                           ))}
                         </div>
 
-                        <div className="flex flex-wrap gap-1.5">
+                        <div className="flex flex-wrap gap-1">
                           {project.technologies.slice(0, 3).map((tech, idx) => (
                             <span
                               key={idx}
-                              className="px-2.5 py-1 bg-slate-100 dark:bg-slate-800 text-gray-700 dark:text-gray-300 rounded-md text-xs font-medium"
+                              className="px-2 py-0.5 bg-slate-100 dark:bg-slate-800 text-gray-700 dark:text-gray-300 rounded-md text-[10px] font-semibold"
                             >
                               {tech}
                             </span>
                           ))}
                           {project.technologies.length > 3 && (
-                            <span className="px-2 py-1 text-gray-500 dark:text-gray-400 text-xs">
+                            <span className="px-1.5 py-0.5 text-gray-500 dark:text-gray-400 text-[10px]">
                               +{project.technologies.length - 3}
                             </span>
                           )}
@@ -162,10 +166,10 @@ export default function Portfolio() {
                       </div>
                     </div>
 
-                    <div className="px-6 pb-6 pt-3 border-t border-gray-200/60 dark:border-white/10">
+                    <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-3.5 border-t border-gray-200/60 dark:border-white/10">
                       <Link
                         to={`/case-study/${project.slug}`}
-                        className="btn-sheen relative overflow-hidden w-full py-2.5 px-4 rounded-full bg-gradient-to-r from-indigo-600 to-teal-500 text-white font-bold text-xs inline-flex items-center justify-center gap-1.5 hover:scale-[1.02] transition-all"
+                        className="btn-sheen relative overflow-hidden w-full py-2 px-3 rounded-full bg-gradient-to-r from-indigo-600 to-teal-500 text-white font-bold text-xs inline-flex items-center justify-center gap-1.5 hover:scale-[1.02] transition-all"
                       >
                         <span>View Case Study</span>
                         <ArrowRightIcon className="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" />
@@ -206,7 +210,7 @@ export default function Portfolio() {
         description="Let's discuss how we can help your business achieve measurable digital growth."
         primaryLabel="Start Your Project"
         primaryTo="/contact"
-        secondaryLabel="Explore 16 Services"
+        secondaryLabel="Explore More Services"
         secondaryTo="/services"
       />
     </div>

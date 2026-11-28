@@ -1,9 +1,12 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { Code2, Handshake, Lightbulb, ShieldCheck } from 'lucide-react';
 import { teamMembers, cultureHighlights } from '../data/team';
 import PageHero from '../components/ui/PageHero';
 import TiltCard from '../components/ui/TiltCard';
 import CtaBanner from '../components/ui/CtaBanner';
+
+const cultureIcons = [Handshake, Code2, Lightbulb, ShieldCheck];
 
 function LinkedInIcon({ className = 'h-5 w-5' }) {
   return (
@@ -45,7 +48,7 @@ export default function OurTeam() {
       />
 
       {/* Team Cards Section */}
-      <section className="py-16 sm:py-20 bg-slate-50/70 dark:bg-[#090D1A] relative overflow-hidden">
+      <section className="py-16 sm:py-20 bg-[#EEF2FF] dark:bg-[#111936] border-t-2 border-indigo-300/80 dark:border-indigo-500/40 relative overflow-hidden">
         <div className="absolute top-20 left-0 w-72 h-72 bg-indigo-500/10 rounded-full blur-[110px] pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -124,7 +127,7 @@ export default function OurTeam() {
       </section>
 
       {/* Culture Section */}
-      <section className="py-16 sm:py-20 bg-white dark:bg-[#0B1020] border-t border-gray-200/70 dark:border-slate-800/80">
+      <section className="py-16 sm:py-20 bg-[#E6FBF7] dark:bg-[#0D212B] border-t-2 border-teal-300/80 dark:border-teal-500/40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14">
             <h2 className="text-3xl font-extrabold text-gray-900 dark:text-white">Our Values</h2>
@@ -134,30 +137,37 @@ export default function OurTeam() {
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {cultureHighlights.map((val, idx) => (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.45, delay: idx * 0.08 }}
-                className="h-full"
-              >
-                <TiltCard intensity={8} className="h-full rounded-3xl">
-                  <div className="glass-card rounded-3xl p-6 text-center h-full hover:border-indigo-400/60">
-                    <span className={`text-4xl mb-4 inline-block animate-float-${(idx % 4) + 1}`}>
-                      {val.icon}
-                    </span>
-                    <h4 className="text-lg font-bold text-gray-900 dark:text-white mb-2">
-                      {val.title}
-                    </h4>
-                    <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
-                      {val.description}
-                    </p>
-                  </div>
-                </TiltCard>
-              </motion.div>
-            ))}
+            {cultureHighlights.map((val, idx) => {
+              const CultureIcon = cultureIcons[idx % cultureIcons.length];
+              return (
+                <motion.div
+                  key={idx}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.45, delay: idx * 0.08 }}
+                  className="h-full"
+                >
+                  <TiltCard intensity={8} className="h-full rounded-3xl">
+                    <div className="glass-card rounded-3xl p-6 text-center h-full group hover:border-indigo-400/60">
+                      <div
+                        className={`depth-3d-md w-14 h-14 mx-auto mb-5 rounded-2xl bg-gradient-to-br from-indigo-600 to-teal-500 text-white flex items-center justify-center shadow-lg shadow-indigo-500/25 group-hover:scale-110 group-hover:rotate-6 transition-transform animate-float-${
+                          (idx % 4) + 1
+                        }`}
+                      >
+                        <CultureIcon className="w-7 h-7" />
+                      </div>
+                      <h4 className="depth-3d-sm text-lg font-bold text-gray-900 dark:text-white mb-2">
+                        {val.title}
+                      </h4>
+                      <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                        {val.description}
+                      </p>
+                    </div>
+                  </TiltCard>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </section>

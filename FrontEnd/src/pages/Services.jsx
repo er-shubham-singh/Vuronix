@@ -10,12 +10,12 @@ export default function Services() {
   return (
     <div className="bg-white dark:bg-[#090D1A] transition-colors">
       <PageHero
-        badge="16 Capabilities · End-to-End"
+        badge="Full-Suite Capabilities"
         title="Our"
         highlight="Services & Systems"
         description="Comprehensive digital engineering, AI automation, brand identity, product visuals, and marketplace growth solutions built to scale your business."
         stats={[
-          { value: `${services.length}`, label: 'Core Services' },
+          { value: 'End-to-End', label: 'Digital & Growth' },
           { value: `${serviceCategories.length - 1}`, label: 'Specialized Pillars' },
           { value: '99.8%', label: 'Dispatch SLA' }
         ]}
@@ -25,7 +25,7 @@ export default function Services() {
       <ServicesShowcase showBento={false} />
 
       {/* Process Overview */}
-      <section className="py-20 bg-white dark:bg-[#0B1020] border-t border-gray-200/70 dark:border-slate-800/80">
+      <section className="py-20 bg-[#E6FBF7] dark:bg-[#0D212B] border-t-2 border-teal-300/80 dark:border-teal-500/40">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -57,14 +57,14 @@ export default function Services() {
                 <TiltCard intensity={8} className="h-full rounded-3xl">
                   <div className="glass-card p-6 rounded-3xl text-center h-full group hover:border-indigo-400/60">
                     <div
-                      className={`w-12 h-12 bg-gradient-to-r from-indigo-600 to-teal-500 text-white rounded-full flex items-center justify-center text-lg font-extrabold mx-auto mb-5 shadow-lg shadow-indigo-600/25 group-hover:scale-110 transition-transform animate-float-${
+                      className={`depth-3d-md w-12 h-12 bg-gradient-to-r from-indigo-600 to-teal-500 text-white rounded-full flex items-center justify-center text-lg font-extrabold mx-auto mb-5 shadow-lg shadow-indigo-600/25 group-hover:scale-110 group-hover:rotate-6 transition-transform animate-float-${
                         (index % 4) + 1
                       }`}
                     >
                       {index + 1}
                     </div>
 
-                    <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2">
+                    <h3 className="depth-3d-sm text-lg font-bold text-gray-900 dark:text-white mb-2">
                       {step.step}
                     </h3>
                     <p className="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">

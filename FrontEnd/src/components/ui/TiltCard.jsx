@@ -23,14 +23,14 @@ export default function TiltCard({
     const rotateY = ((x - halfWidth) / halfWidth) * intensity;
 
     setTransformStyle(
-      `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateZ(8px)`
+      `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateZ(10px)`
     );
 
     if (glare) {
       setGlareState({
         x: (x / rect.width) * 100,
         y: (y / rect.height) * 100,
-        opacity: 0.16
+        opacity: 0.18
       });
     }
   };
@@ -49,7 +49,8 @@ export default function TiltCard({
       onMouseLeave={handleMouseLeave}
       style={{
         transform: transformStyle,
-        transition: 'transform 0.2s cubic-bezier(0.2, 0, 0, 1)'
+        transformStyle: 'preserve-3d',
+        transition: 'transform 0.22s cubic-bezier(0.2, 0, 0, 1)'
       }}
       className={`relative overflow-hidden preserve-3d will-change-transform ${className}`}
     >
@@ -58,7 +59,7 @@ export default function TiltCard({
           className="pointer-events-none absolute inset-0 z-30 transition-opacity duration-300"
           style={{
             opacity: glareState.opacity,
-            background: `radial-gradient(circle at ${glareState.x}% ${glareState.y}%, rgba(255, 255, 255, 0.78) 0%, rgba(99, 102, 241, 0.2) 40%, transparent 80%)`
+            background: `radial-gradient(circle at ${glareState.x}% ${glareState.y}%, rgba(255, 255, 255, 0.85) 0%, rgba(99, 102, 241, 0.22) 40%, transparent 80%)`
           }}
         />
       )}

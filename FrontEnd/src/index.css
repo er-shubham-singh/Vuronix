@@ -159,6 +159,213 @@ html.dark .glass-card {
   pointer-events: none;
 }
 
+/* 3D Truck Wheel Spin, Suspension Bounce & Air Flow */
+@keyframes wheel-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-wheel-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wheel-spin 1.1s linear infinite;
+}
+
+@keyframes truck-bounce {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  25% { transform: translateY(-1.5px) rotate(-0.8deg); }
+  50% { transform: translateY(0.5px) rotate(0.4deg); }
+  75% { transform: translateY(-1px) rotate(-0.4deg); }
+}
+
+.animate-truck-bounce {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: truck-bounce 1.2s ease-in-out infinite;
+}
+
+@keyframes air-flow {
+  0% {
+    transform: translateX(6px);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateX(-12px);
+    opacity: 0;
+  }
+}
+
+.animate-air-flow-1 {
+  animation: air-flow 1.3s ease-out infinite;
+}
+
+.animate-air-flow-2 {
+  animation: air-flow 1.3s ease-out 0.35s infinite;
+}
+
+.animate-air-flow-3 {
+  animation: air-flow 1.3s ease-out 0.7s infinite;
+}
+
+/* Broadcast Wave Pulse (Megaphone & Signals) */
+@keyframes wave-pulse {
+  0% {
+    transform: scale(0.82);
+    opacity: 0.25;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.82);
+    opacity: 0.25;
+  }
+}
+
+.animate-wave-1 {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: wave-pulse 1.6s ease-in-out infinite;
+}
+
+.animate-wave-2 {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: wave-pulse 1.6s ease-in-out 0.4s infinite;
+}
+
+/* Flowing Data Packet Along Connector */
+@keyframes packet-flow {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  20%, 80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(300%);
+    opacity: 0;
+  }
+}
+
+.animate-packet-flow {
+  animation: packet-flow 1.8s ease-in-out infinite;
+}
+
+/* 3D Parallax Depth Layers inside TiltCard */
+.depth-3d-sm {
+  transform: translateZ(12px);
+}
+
+.depth-3d-md {
+  transform: translateZ(22px);
+}
+
+.depth-3d-lg {
+  transform: translateZ(32px);
+}
+
+/* Continuous 3D Icon Stage Sway & Individual Icon Animations */
+@keyframes stage-3d-sway {
+  0%, 100% {
+    transform: perspective(700px) rotateX(4deg) rotateY(-5deg) translateY(0px);
+  }
+  50% {
+    transform: perspective(700px) rotateX(-4deg) rotateY(5deg) translateY(-5px);
+  }
+}
+
+.animate-stage-3d {
+  transform-style: preserve-3d;
+  animation: stage-3d-sway 4.8s ease-in-out infinite;
+}
+
+@keyframes icon-3d-pop {
+  0%, 100% {
+    transform: perspective(400px) rotateY(-8deg) rotateX(4deg) translateY(0px) scale(1);
+  }
+  50% {
+    transform: perspective(400px) rotateY(8deg) rotateX(-4deg) translateY(-2.5px) scale(1.06);
+  }
+}
+
+.animate-icon-3d {
+  transform-style: preserve-3d;
+  animation: icon-3d-pop 3.2s ease-in-out infinite;
+}
+
+@keyframes layer-breathe-top {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-2.4px); }
+}
+
+@keyframes layer-breathe-bottom {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(2.2px); }
+}
+
+.animate-layer-top {
+  animation: layer-breathe-top 2s ease-in-out infinite;
+}
+
+.animate-layer-bottom {
+  animation: layer-breathe-bottom 2s ease-in-out infinite;
+}
+
+@keyframes twinkle-star {
+  0%, 100% { transform: scale(0.85) rotate(0deg); opacity: 0.55; }
+  50% { transform: scale(1.18) rotate(22deg); opacity: 1; }
+}
+
+.animate-twinkle-1 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: twinkle-star 1.8s ease-in-out infinite;
+}
+
+.animate-twinkle-2 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: twinkle-star 1.8s ease-in-out 0.6s infinite;
+}
+
+@keyframes cursor-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.15; }
+}
+
+.animate-cursor-blink {
+  animation: cursor-blink 1.1s step-end infinite;
+}
+
+@keyframes cart-glide {
+  0%, 100% { transform: translateX(0px) translateY(0px) rotate(0deg); }
+  35% { transform: translateX(1.5px) translateY(-1.5px) rotate(-2deg); }
+  70% { transform: translateX(-1px) translateY(0.5px) rotate(1deg); }
+}
+
+.animate-cart-glide {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cart-glide 1.3s ease-in-out infinite;
+}
+
+@keyframes item-drop {
+  0%, 100% { transform: translateY(0px) scale(1); opacity: 0.9; }
+  50% { transform: translateY(-2.5px) scale(1.1); opacity: 1; }
+}
+
+.animate-item-drop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: item-drop 1.4s ease-in-out infinite;
+}
+
 /* Global mobile padding adjustments for standard Tailwind py-20 and mb-16 sections */
 @layer utilities {
   .py-20 {

@@ -8,7 +8,7 @@ export default function CtaBanner({
   description = "Let's discuss your goals and build a custom digital or marketplace growth system that delivers measurable ROI.",
   primaryLabel = 'Start Your Project',
   primaryTo = '/contact',
-  secondaryLabel = 'Explore 16 Services',
+  secondaryLabel = 'Explore More Services',
   secondaryTo = '/services'
 }) {
   return (

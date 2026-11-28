@@ -77,7 +77,7 @@ export default function CaseStudy() {
       </section>
 
       {/* Project Screenshot Showcase */}
-      <section className="py-12 bg-white dark:bg-[#0B1020]">
+      <section className="py-12 bg-[#EEF2FF] dark:bg-[#111936] border-t-2 border-indigo-300/80 dark:border-indigo-500/40">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, scale: 0.96 }}
@@ -106,7 +106,7 @@ export default function CaseStudy() {
       </section>
 
       {/* Key Results */}
-      <section className="py-16 bg-slate-50/70 dark:bg-[#090D1A]">
+      <section className="py-16 bg-white dark:bg-[#070B14] border-t-2 border-teal-300/80 dark:border-teal-500/40">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-extrabold text-gray-900 dark:text-white mb-4">
@@ -143,7 +143,7 @@ export default function CaseStudy() {
       </section>
 
       {/* Technologies & Live Link */}
-      <section className="py-16 bg-white dark:bg-[#0B1020]">
+      <section className="py-16 bg-[#E6FBF7] dark:bg-[#0D212B] border-t-2 border-cyan-300/80 dark:border-cyan-400/40">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <TiltCard intensity={4} className="rounded-3xl">
             <div className="glass-card rounded-3xl p-8">

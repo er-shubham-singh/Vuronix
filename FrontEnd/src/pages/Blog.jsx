@@ -60,7 +60,7 @@ export default function Blog() {
       />
 
       {/* Tags Filter + Search */}
-      <section className="py-8 bg-white dark:bg-[#0B1020] border-b border-gray-200/70 dark:border-slate-800/80">
+      <section className="py-8 bg-[#EEF2FF] dark:bg-[#111936] border-t-2 border-indigo-300/80 dark:border-indigo-500/40">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex flex-wrap gap-2">
             {blogTags.map((tag) => (
@@ -94,7 +94,7 @@ export default function Blog() {
 
       {/* Featured Posts */}
       {featuredPosts.length > 0 && (
-        <section className="py-16 bg-white dark:bg-[#0B1020]">
+        <section className="py-16 bg-white dark:bg-[#070B14] border-t-2 border-teal-300/80 dark:border-teal-500/40">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="text-2xl font-extrabold text-gray-900 dark:text-white mb-8">
               Featured Articles
@@ -196,7 +196,7 @@ export default function Blog() {
       )}
 
       {/* Regular Posts */}
-      <section className="py-16 bg-slate-50/70 dark:bg-[#090D1A]">
+      <section className="py-16 bg-[#E6FBF7] dark:bg-[#0D212B] border-t-2 border-cyan-300/80 dark:border-cyan-400/40">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl font-extrabold text-gray-900 dark:text-white mb-8">
             Latest Articles

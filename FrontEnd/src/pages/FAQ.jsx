@@ -133,7 +133,7 @@ export default function FAQ() {
       />
 
       {/* Category Filter + Search */}
-      <section className="py-8 bg-white dark:bg-[#0B1020] border-b border-gray-200/70 dark:border-slate-800/80">
+      <section className="py-8 bg-[#EEF2FF] dark:bg-[#111936] border-t-2 border-indigo-300/80 dark:border-indigo-500/40">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex flex-wrap gap-2">
             {categories.map((cat) => (
@@ -167,7 +167,7 @@ export default function FAQ() {
       </section>
 
       {/* FAQ Section */}
-      <section className="py-16 sm:py-20 bg-slate-50/70 dark:bg-[#090D1A]">
+      <section className="py-16 sm:py-20 bg-white dark:bg-[#070B14] border-t-2 border-teal-300/80 dark:border-teal-500/40">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="space-y-10">
             {filteredFaq.map((category, categoryIndex) => (
@@ -201,11 +201,13 @@ export default function FAQ() {
                           <span className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white pr-4">
                             {faq.question}
                           </span>
-                          {isOpen ? (
-                            <ChevronUpIcon className="h-5 w-5 text-indigo-600 dark:text-teal-400 flex-shrink-0" />
-                          ) : (
-                            <ChevronDownIcon className="h-5 w-5 text-gray-500 dark:text-gray-400 flex-shrink-0" />
-                          )}
+                          <ChevronDownIcon
+                            className={`h-5 w-5 flex-shrink-0 transition-transform duration-300 ${
+                              isOpen
+                                ? 'rotate-180 text-indigo-600 dark:text-teal-400'
+                                : 'rotate-0 text-gray-500 dark:text-gray-400'
+                            }`}
+                          />
                         </button>
 
                         <motion.div
@@ -252,7 +254,7 @@ export default function FAQ() {
       </section>
 
       {/* Contact Info Cards */}
-      <section className="py-16 bg-white dark:bg-[#0B1020] border-t border-gray-200/70 dark:border-slate-800/80">
+      <section className="py-16 bg-[#E6FBF7] dark:bg-[#0D212B] border-t-2 border-cyan-300/80 dark:border-cyan-400/40">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
             {[

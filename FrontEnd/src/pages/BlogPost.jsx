@@ -117,7 +117,7 @@ export default function BlogPost() {
       </section>
 
       {/* Featured Image */}
-      <section className="py-12 bg-white dark:bg-[#0B1020]">
+      <section className="py-12 bg-[#EEF2FF] dark:bg-[#111936] border-t-2 border-indigo-300/80 dark:border-indigo-500/40">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <TiltCard intensity={4} className="rounded-3xl">
             <img
@@ -130,7 +130,7 @@ export default function BlogPost() {
       </section>
 
       {/* Article Content */}
-      <section className="py-12 bg-white dark:bg-[#0B1020]">
+      <section className="py-12 bg-white dark:bg-[#070B14] border-t-2 border-teal-300/80 dark:border-teal-500/40">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="glass-card rounded-3xl p-7 sm:p-10 prose prose-lg dark:prose-invert max-w-none">
             <div dangerouslySetInnerHTML={{ __html: post.content.replace(/\n/g, '<br />') }} />

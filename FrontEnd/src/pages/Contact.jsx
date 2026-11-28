@@ -149,11 +149,11 @@ export default function Contact() {
         stats={[
           { value: '< 24h', label: 'Guaranteed Reply' },
           { value: 'Free', label: '30-Min Discovery Call' },
-          { value: '16', label: 'Growth Services' }
+          { value: 'End-to-End', label: 'Growth Solutions' }
         ]}
       />
 
-      <section className="py-16 sm:py-20 bg-slate-50/70 dark:bg-[#0B1020] relative overflow-hidden">
+      <section className="py-16 sm:py-20 bg-[#EEF2FF] dark:bg-[#111936] border-t-2 border-indigo-300/80 dark:border-indigo-500/40 relative overflow-hidden">
         <div className="absolute top-20 right-0 w-80 h-80 bg-indigo-500/10 rounded-full blur-[120px] pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid lg:grid-cols-2 gap-10 items-start">
@@ -291,11 +291,11 @@ export default function Contact() {
                   </h2>
 
                   <div className="space-y-6">
-                    <div className="flex items-start">
-                      <div className="w-11 h-11 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-teal-400 flex items-center justify-center mr-4 shrink-0">
-                        <PhoneIcon className="h-5 w-5" />
+                    <div className="flex items-start group">
+                      <div className="depth-3d-md w-11 h-11 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-teal-400 flex items-center justify-center mr-4 shrink-0 group-hover:scale-110 group-hover:rotate-6 transition-transform">
+                        <PhoneIcon className="h-5 w-5 animate-truck-bounce" />
                       </div>
-                      <div>
+                      <div className="depth-3d-sm">
                         <h3 className="font-bold text-gray-900 dark:text-white">Phone</h3>
                         <p className="text-gray-600 dark:text-gray-300 font-medium">
                           +91 93896 44165
@@ -306,11 +306,11 @@ export default function Contact() {
                       </div>
                     </div>
 
-                    <div className="flex items-start">
-                      <div className="w-11 h-11 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-teal-400 flex items-center justify-center mr-4 shrink-0">
-                        <EnvelopeIcon className="h-5 w-5" />
+                    <div className="flex items-start group">
+                      <div className="depth-3d-md w-11 h-11 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-teal-400 flex items-center justify-center mr-4 shrink-0 group-hover:scale-110 group-hover:-rotate-6 transition-transform">
+                        <EnvelopeIcon className="h-5 w-5 animate-pulse" />
                       </div>
-                      <div>
+                      <div className="depth-3d-sm">
                         <h3 className="font-bold text-gray-900 dark:text-white">Email</h3>
                         <p className="text-gray-600 dark:text-gray-300 font-medium">
                           hr@vuronixtechnology.com

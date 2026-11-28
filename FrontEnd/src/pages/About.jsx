@@ -1,9 +1,12 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { Code2, Handshake, Lightbulb, ShieldCheck } from 'lucide-react';
 import PageHero from '../components/ui/PageHero';
 import TiltCard from '../components/ui/TiltCard';
 import CtaBanner from '../components/ui/CtaBanner';
 import { teamMembers, cultureHighlights } from '../data/team';
+
+const cultureIcons = [Handshake, Code2, Lightbulb, ShieldCheck];
 
 const milestones = [
   {
@@ -24,13 +27,13 @@ const milestones = [
   {
     year: 'Today',
     title: 'Vuronix Ecosystem',
-    description: '16 end-to-end capabilities powering digital products, creative direction, and technical education across India and globally.'
+    description: 'End-to-end capabilities powering digital products, creative direction, and technical education across India and globally.'
   }
 ];
 
 export default function About() {
   return (
-    <div className="bg-white dark:bg-[#090D1A] transition-colors">
+    <div className="bg-white dark:bg-[#070B14] transition-colors">
       <PageHero
         badge="About Vuronix"
         title="We're"
@@ -38,13 +41,13 @@ export default function About() {
         description="A multidisciplinary team of engineers, AI builders, designers, and marketplace strategists building digital systems that drive measurable growth."
         stats={[
           { value: '200+', label: 'Brands Empowered' },
-          { value: '16+', label: 'Core Capabilities' },
+          { value: '10+', label: 'Industries Served' },
           { value: '99.8%', label: 'Execution SLA' }
         ]}
       />
 
       {/* Story + Milestones */}
-      <section className="py-16 sm:py-20 bg-white dark:bg-[#0B1020] relative overflow-hidden">
+      <section className="py-16 sm:py-20 bg-[#EEF2FF] dark:bg-[#111936] border-t-2 border-indigo-300/80 dark:border-indigo-500/40 relative overflow-hidden">
         <div className="absolute top-12 right-0 w-72 h-72 bg-indigo-500/10 rounded-full blur-[110px] pointer-events-none" />
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <motion.div
@@ -103,7 +106,7 @@ export default function About() {
       </section>
 
       {/* Team Preview Section */}
-      <section className="py-16 sm:py-20 bg-slate-50/70 dark:bg-[#090D1A] border-t border-gray-200/70 dark:border-slate-800/80">
+      <section className="py-16 sm:py-20 bg-white dark:bg-[#070B14] border-t-2 border-teal-300/80 dark:border-teal-500/40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -157,7 +160,7 @@ export default function About() {
       </section>
 
       {/* Culture Section */}
-      <section className="py-16 sm:py-20 bg-white dark:bg-[#0B1020] border-t border-gray-200/70 dark:border-slate-800/80">
+      <section className="py-16 sm:py-20 bg-[#E6FBF7] dark:bg-[#0D212B] border-t-2 border-cyan-300/80 dark:border-cyan-400/40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -175,30 +178,37 @@ export default function About() {
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {cultureHighlights.map((highlight, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.08 }}
-                viewport={{ once: true }}
-                className="h-full"
-              >
-                <TiltCard intensity={8} className="h-full rounded-3xl">
-                  <div className="glass-card rounded-3xl text-center p-6 h-full hover:border-indigo-400/60">
-                    <div className={`text-4xl mb-4 inline-block animate-float-${(index % 4) + 1}`}>
-                      {highlight.icon}
+            {cultureHighlights.map((highlight, index) => {
+              const CultureIcon = cultureIcons[index % cultureIcons.length];
+              return (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: index * 0.08 }}
+                  viewport={{ once: true }}
+                  className="h-full"
+                >
+                  <TiltCard intensity={8} className="h-full rounded-3xl">
+                    <div className="glass-card rounded-3xl text-center p-6 h-full group hover:border-indigo-400/60">
+                      <div
+                        className={`depth-3d-md w-14 h-14 mx-auto mb-5 rounded-2xl bg-gradient-to-br from-indigo-600 to-teal-500 text-white flex items-center justify-center shadow-lg shadow-indigo-500/25 group-hover:scale-110 group-hover:rotate-6 transition-transform animate-float-${
+                          (index % 4) + 1
+                        }`}
+                      >
+                        <CultureIcon className="w-7 h-7" />
+                      </div>
+                      <h3 className="depth-3d-sm text-lg font-bold text-gray-900 dark:text-white mb-3">
+                        {highlight.title}
+                      </h3>
+                      <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
+                        {highlight.description}
+                      </p>
                     </div>
-                    <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
-                      {highlight.title}
-                    </h3>
-                    <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
-                      {highlight.description}
-                    </p>
-                  </div>
-                </TiltCard>
-              </motion.div>
-            ))}
+                  </TiltCard>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </section>

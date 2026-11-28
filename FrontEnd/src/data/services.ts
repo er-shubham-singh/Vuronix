@@ -46,7 +46,7 @@ export interface Service {
 }
 
 export const serviceCategories: ServiceCategory[] = [
-  { id: 'all', label: 'All Services (16)' },
+  { id: 'all', label: 'All Services' },
   { id: 'ecom-operations', label: 'E-Com Operations & Logistics' },
   { id: 'marketplace-growth', label: 'Marketplace Growth' },
   { id: 'digital-products', label: 'Digital Products' },

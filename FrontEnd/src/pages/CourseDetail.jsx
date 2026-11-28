@@ -12,65 +12,8 @@ import {
 import Button from '../components/ui/Button';
 import TiltCard from '../components/ui/TiltCard';
 import CtaBanner from '../components/ui/CtaBanner';
+import { CourseIconStage } from '../components/courses/CourseCard';
 import { courses } from '../data/courses';
-
-const courseCapsules = {
-  'mern-stack': (
-    <div className="flex items-center gap-3 bg-white/95 dark:bg-slate-800/95 backdrop-blur-md rounded-full px-5 py-3 shadow-md border border-indigo-100 dark:border-slate-700">
-      <div className="w-10 h-10 rounded-full bg-blue-50 dark:bg-blue-950/30 flex items-center justify-center text-xl font-bold text-blue-500 border border-blue-100 dark:border-blue-900/50">
-        ⚛️
-      </div>
-      <span className="text-gray-400 font-bold text-xs">→</span>
-      <div className="w-10 h-10 rounded-full bg-green-50 dark:bg-green-950/30 flex items-center justify-center text-xl font-bold text-green-500 border border-green-100 dark:border-green-900/50">
-        🟢
-      </div>
-    </div>
-  ),
-  'python-developer': (
-    <div className="flex items-center gap-3 bg-white/95 dark:bg-slate-800/95 backdrop-blur-md rounded-full px-5 py-3 shadow-md border border-indigo-100 dark:border-slate-700">
-      <div className="w-10 h-10 rounded-full bg-yellow-50 dark:bg-yellow-950/30 flex items-center justify-center text-xl font-bold border border-yellow-100 dark:border-yellow-900/50">
-        🐍
-      </div>
-      <span className="text-gray-400 font-bold text-xs">→</span>
-      <div className="w-10 h-10 rounded-full bg-indigo-50 dark:bg-indigo-950/30 flex items-center justify-center text-[10px] font-extrabold text-indigo-600 dark:text-indigo-400 border border-indigo-100 dark:border-indigo-900/50">
-        API
-      </div>
-    </div>
-  ),
-  'ui-ux-design': (
-    <div className="flex items-center gap-3 bg-white/95 dark:bg-slate-800/95 backdrop-blur-md rounded-full px-5 py-3 shadow-md border border-indigo-100 dark:border-slate-700">
-      <div className="w-10 h-10 rounded-full bg-orange-50 dark:bg-orange-950/30 flex items-center justify-center text-xl font-bold text-orange-500 border border-orange-100 dark:border-orange-900/50">
-        🎨
-      </div>
-      <span className="text-gray-400 font-bold text-xs">→</span>
-      <div className="w-10 h-10 rounded-full bg-pink-50 dark:bg-pink-950/30 flex items-center justify-center text-xl font-bold text-pink-500 border border-pink-100 dark:border-pink-900/50">
-        📱
-      </div>
-    </div>
-  ),
-  'wordpress-developer': (
-    <div className="flex items-center gap-3 bg-white/95 dark:bg-slate-800/95 backdrop-blur-md rounded-full px-5 py-3 shadow-md border border-indigo-100 dark:border-slate-700">
-      <div className="w-10 h-10 rounded-full bg-blue-50 dark:bg-blue-950/30 flex items-center justify-center text-xl font-bold text-blue-600 border border-blue-100 dark:border-blue-900/50">
-        W
-      </div>
-      <span className="text-gray-400 font-bold text-xs">→</span>
-      <div className="w-10 h-10 rounded-full bg-teal-50 dark:bg-teal-950/30 flex items-center justify-center text-xl font-bold text-teal-500 border border-teal-100 dark:border-teal-900/50">
-        🛒
-      </div>
-    </div>
-  ),
-  'ai-ml-agentic-developer': (
-    <div className="flex items-center gap-3 bg-white/95 dark:bg-slate-800/95 backdrop-blur-md rounded-full px-5 py-3 shadow-md border border-indigo-100 dark:border-slate-700">
-      <div className="w-10 h-10 rounded-full bg-indigo-50 dark:bg-indigo-950/30 flex items-center justify-center text-xl font-bold border border-indigo-100 dark:border-indigo-900/50">
-        🤖
-      </div>
-      <span className="text-gray-400 font-bold text-xs">→</span>
-      <div className="w-10 h-10 rounded-full bg-pink-50 dark:bg-pink-950/30 flex items-center justify-center text-[10px] font-extrabold text-pink-600 dark:text-pink-400 border border-pink-100 dark:border-pink-900/50">
-        WEB
-      </div>
-    </div>
-  )
-};
 
 export default function CourseDetail() {
   const { slug } = useParams();
@@ -129,7 +72,9 @@ export default function CourseDetail() {
             </Link>
 
             <div className="flex flex-col md:flex-row md:items-center gap-6">
-              <div className="animate-float-1 w-max">{courseCapsules[course.id]}</div>
+              <div className="animate-float-1 w-max">
+                <CourseIconStage courseId={course.id} />
+              </div>
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="px-3 py-1 bg-indigo-50 text-indigo-600 dark:bg-indigo-950/60 dark:text-indigo-300 text-xs font-bold rounded-full">
@@ -153,7 +98,7 @@ export default function CourseDetail() {
       </section>
 
       {/* Main Details Grid */}
-      <section className="py-16 sm:py-20 bg-white dark:bg-[#0B1020]">
+      <section className="py-16 sm:py-20 bg-[#EEF2FF] dark:bg-[#111936] border-t-2 border-indigo-300/80 dark:border-indigo-500/40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-12 gap-12 items-start">
             {/* Left Column: Description & Syllabus */}
