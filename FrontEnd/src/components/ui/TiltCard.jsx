@@ -52,7 +52,7 @@ export default function TiltCard({
         transformStyle: 'preserve-3d',
         transition: 'transform 0.22s cubic-bezier(0.2, 0, 0, 1)'
       }}
-      className={`relative overflow-hidden preserve-3d will-change-transform ${className}`}
+      className={`relative min-w-0 overflow-hidden preserve-3d will-change-transform ${className}`}
     >
       {glare && (
         <div
