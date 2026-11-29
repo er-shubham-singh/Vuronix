@@ -219,59 +219,62 @@ export default function Home() {
         <div className="hidden xl:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1080px] h-[540px] rounded-full border border-dashed border-teal-500/15 dark:border-teal-400/10 pointer-events-none" />
 
         <div className="relative max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="relative min-h-[340px] sm:min-h-[410px] xl:min-h-[470px] flex flex-col items-center justify-center py-3 sm:py-6">
+          <div className="relative xl:min-h-[470px] flex flex-col items-center justify-center pt-3 pb-4 sm:py-8">
             {orbitFloatingServices.map((item) => (
               <OrbitServiceCapsule key={item.slug} item={item} />
             ))}
 
             <motion.div
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7 }}
+              transition={{ duration: 0.65 }}
               className="relative z-30 text-center max-w-2xl mx-auto px-1 sm:px-2"
             >
-              <div className="inline-flex items-center gap-2 px-3 py-1 sm:px-4 sm:py-1.5 rounded-full glass-card border border-indigo-200/80 dark:border-indigo-500/30 text-indigo-700 dark:text-indigo-300 mb-3.5 sm:mb-5 shadow-sm">
+              <div className="inline-flex items-center gap-2 px-3 py-1 sm:px-4 sm:py-1.5 rounded-full glass-card border border-indigo-200/80 dark:border-indigo-500/30 text-indigo-700 dark:text-indigo-300 mb-4 sm:mb-5 shadow-sm">
                 <span className="relative flex h-2 w-2">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75" />
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-teal-500" />
                 </span>
                 <span className="uppercase tracking-[0.12em] sm:tracking-[0.14em] text-[10px] sm:text-[11px] font-extrabold">
-                  Vuronix · Creative Partner &amp; Growth Systems
+                  Vuronix · Digital &amp; Growth Studio
                 </span>
               </div>
 
-              <h1 className="text-3xl sm:text-5xl lg:text-[60px] font-extrabold text-gray-900 dark:text-white tracking-[-0.03em] leading-[1.09] mb-3.5 sm:mb-5">
+              <h1 className="text-[31px] sm:text-5xl lg:text-[60px] font-extrabold text-gray-900 dark:text-white tracking-[-0.03em] leading-[1.1] mb-3.5 sm:mb-5">
                 Scale Your Business with{' '}
                 <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-teal-500 bg-clip-text text-transparent animate-gradient-x">
                   Next-Gen Digital Systems
                 </span>
               </h1>
 
-              <p className="text-sm sm:text-lg text-gray-600 dark:text-gray-300 leading-relaxed max-w-xl mx-auto mb-5 sm:mb-7">
-                One unified partner for custom websites &amp; 3D apps, 24/7 AI chatbots, brand identity suites, and high-converting Amazon, Flipkart &amp; Meesho operations.
+              <p className="text-[13px] sm:text-lg text-gray-600 dark:text-gray-300 leading-relaxed max-w-md sm:max-w-xl mx-auto mb-5 sm:mb-7">
+                Custom websites, 3D apps, 24/7 AI chatbots, brand identity suites, and high-converting Amazon &amp; Flipkart growth under one roof.
               </p>
 
-              {/* Premium Dual CTAs */}
-              <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-4">
+              {/* Clean Side-by-Side CTA Row on Mobile + Desktop */}
+              <div className="grid grid-cols-2 sm:flex items-center justify-center gap-2.5 sm:gap-4 max-w-sm sm:max-w-none mx-auto">
                 <button
                   type="button"
                   onClick={() => navigate('/services')}
-                  className="btn-sheen relative overflow-hidden px-5 py-2.5 sm:px-8 sm:py-3.5 rounded-full bg-gradient-to-r from-blue-600 via-indigo-600 to-teal-500 text-white font-extrabold text-xs sm:text-base shadow-[0_10px_26px_rgba(37,99,235,0.34)] hover:shadow-[0_18px_42px_rgba(79,70,229,0.52)] hover:-translate-y-0.5 active:scale-95 transition-all inline-flex items-center gap-2 cursor-pointer"
+                  className="btn-sheen relative overflow-hidden px-3.5 py-2.5 sm:px-8 sm:py-3.5 rounded-full bg-gradient-to-r from-blue-600 via-indigo-600 to-teal-500 text-white font-extrabold text-xs sm:text-base shadow-[0_10px_26px_rgba(37,99,235,0.34)] hover:shadow-[0_18px_42px_rgba(79,70,229,0.52)] hover:-translate-y-0.5 active:scale-95 transition-all inline-flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer"
                 >
-                  <span>Explore More Services</span>
-                  <ArrowRightIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                  <span className="hidden sm:inline">Explore More</span>
+                  <span>Services</span>
+                  <ArrowRightIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
                 </button>
 
                 <button
                   type="button"
                   onClick={() => navigate('/contact')}
-                  className="px-5 py-2.5 sm:px-8 sm:py-3.5 rounded-full glass-card border border-gray-300/80 dark:border-white/15 text-gray-900 dark:text-white hover:border-indigo-500/60 hover:-translate-y-0.5 active:scale-95 font-bold text-xs sm:text-base transition-all inline-flex items-center gap-2 cursor-pointer shadow-sm"
+                  className="px-3.5 py-2.5 sm:px-8 sm:py-3.5 rounded-full glass-card border border-gray-300/80 dark:border-white/15 text-gray-900 dark:text-white hover:border-indigo-500/60 hover:-translate-y-0.5 active:scale-95 font-bold text-xs sm:text-base transition-all inline-flex items-center justify-center gap-1.5 cursor-pointer shadow-sm"
                 >
-                  <span>Book Free Strategy Call</span>
+                  <span className="sm:hidden">Strategy Call</span>
+                  <span className="hidden sm:inline">Book Free Strategy Call</span>
                 </button>
               </div>
 
-              <div className="mt-4 sm:mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[11px] sm:text-xs font-semibold text-gray-500 dark:text-gray-400">
+              {/* Trust Highlights (shown on tablet/desktop to keep mobile hero breathable) */}
+              <div className="hidden sm:flex flex-wrap items-center justify-center gap-x-5 gap-y-2 mt-6 text-xs font-semibold text-gray-500 dark:text-gray-400">
                 <span className="inline-flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-indigo-500" />
                   5 Vector Logos + Brand Kit
@@ -285,61 +288,48 @@ export default function Home() {
                   99.8% Marketplace SLA
                 </span>
               </div>
-
-              {/* Responsive Floating Service Chips (< xl screens) */}
-              <div className="xl:hidden flex flex-wrap justify-center gap-2 mt-5 sm:mt-7">
-                {orbitFloatingServices.map((item, idx) => {
-                  const IconComp = item.icon;
-                  return (
-                    <Link
-                      key={item.slug}
-                      to={`/services/${item.slug}`}
-                      className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-full glass-card border border-indigo-200/70 dark:border-white/15 text-[11px] sm:text-xs font-bold text-gray-800 dark:text-gray-100 hover:border-indigo-500/60 transition-all animate-float-${
-                        (idx % 4) + 1
-                      }`}
-                    >
-                      <span
-                        className={`w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-gradient-to-br ${item.gradient} text-white flex items-center justify-center`}
-                      >
-                        <IconComp className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
-                      </span>
-                      <span>{item.title}</span>
-                    </Link>
-                  );
-                })}
-              </div>
             </motion.div>
           </div>
 
-          {/* 4 Glowing Stat Cards inside Hero Fold (Compact 2x2 on mobile) */}
+          {/* 4 Glowing Stat Cards inside Hero Fold (Clean 2x2 Stack-Free Grid on Mobile) */}
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.18 }}
-            className="max-w-6xl mx-auto mt-4 sm:mt-7 grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-5 relative z-30"
+            transition={{ duration: 0.7, delay: 0.15 }}
+            className="max-w-6xl mx-auto mt-5 sm:mt-8 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 relative z-30"
           >
             {heroStats.map((stat) => {
               const StatIcon = stat.icon;
               return (
                 <TiltCard key={stat.id} intensity={7} className="rounded-2xl sm:rounded-[22px] h-full">
                   <div
-                    className={`nn-stat-card relative overflow-hidden glass-card rounded-2xl sm:rounded-[22px] p-3 sm:p-5 flex items-center gap-2.5 sm:gap-4 border border-gray-200/80 dark:border-white/10 ${stat.hoverGlow} h-full group`}
+                    className={`nn-stat-card relative overflow-hidden glass-card rounded-2xl sm:rounded-[22px] p-3.5 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 border border-gray-200/80 dark:border-white/10 ${stat.hoverGlow} h-full group`}
                   >
                     <div
-                      className={`absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r ${stat.accentBar} opacity-70 group-hover:opacity-100 transition-opacity`}
+                      className={`absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r ${stat.accentBar} opacity-75 group-hover:opacity-100 transition-opacity`}
                     />
-                    <div
-                      className={`depth-3d-md w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110 ${stat.iconBg}`}
-                    >
-                      <StatIcon className="w-5 h-5 sm:w-7 sm:h-7" />
+
+                    {/* Mobile Top Row (Icon + Number) / Desktop Left Icon */}
+                    <div className="flex items-center justify-between sm:contents">
+                      <div
+                        className={`depth-3d-md w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110 ${stat.iconBg}`}
+                      >
+                        <StatIcon className="w-5 h-5 sm:w-7 sm:h-7" />
+                      </div>
+                      <span
+                        className={`sm:hidden text-xl font-extrabold leading-none tracking-tight ${stat.colorText}`}
+                      >
+                        {stat.value}
+                      </span>
                     </div>
+
                     <div className="min-w-0 depth-3d-sm">
                       <div
-                        className={`text-lg sm:text-2xl lg:text-3xl font-extrabold leading-none tracking-tight ${stat.colorText}`}
+                        className={`hidden sm:block text-2xl lg:text-3xl font-extrabold leading-none tracking-tight ${stat.colorText}`}
                       >
                         {stat.value}
                       </div>
-                      <div className="text-[10px] sm:text-xs font-medium text-gray-500 dark:text-gray-400 mt-1 leading-tight line-clamp-2">
+                      <div className="text-[11px] sm:text-xs font-semibold sm:font-medium text-gray-600 dark:text-gray-300 sm:text-gray-500 sm:dark:text-gray-400 sm:mt-1 leading-snug">
                         {stat.label}
                       </div>
                     </div>
@@ -349,10 +339,10 @@ export default function Home() {
             })}
           </motion.div>
 
-          {/* Silk-Edge Continuous Floating Capabilities Marquee */}
+          {/* Single Clean Silk-Edge Capabilities Marquee (replaces crowded mobile chips) */}
           <div className="mt-7 sm:mt-12 pt-4 sm:pt-6 border-t border-gray-200/70 dark:border-slate-800/80 relative z-20">
-            <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-center text-indigo-600 dark:text-teal-400 mb-3.5 sm:mb-5">
-              Vuronix Capabilities in Motion
+            <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-center text-indigo-600 dark:text-teal-400 mb-3 sm:mb-4">
+              Capabilities in Motion
             </p>
             <div className="overflow-hidden relative w-full marquee-mask py-1">
               <div className="animate-marquee gap-3.5 items-center">
